@@ -894,6 +894,7 @@
       opacity: 0.72;
       font-variant-numeric: tabular-nums;
     }
+    /* ===== 웹 배포용 보완 (build_web.py가 추가) ===== */
     /* 데스크톱 넓은 화면: 3열 그리드 */
     @media (min-width: 1080px) {
       .app-shell {
@@ -908,6 +909,11 @@
         padding-left: 0;
         padding-right: 0;
       }
+    }
+
+    /* 하단 탭이 3개이므로 4칸 그리드를 3칸으로 보정 */
+    .bottom-nav-inner {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     /* 외부(쿠팡 파트너스) 링크는 새 탭에서 열기 */
