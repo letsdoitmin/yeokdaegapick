@@ -633,38 +633,49 @@
       transform: translateX(20px);
     }
 
-    /* 하단 네비게이션 바 (폴센트 4탭 + 토스 스타일) */
+    /* 하단 3탭 네비게이션 바 */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
+      width: 100%;
+      box-sizing: border-box;
       background: var(--nav-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
       z-index: 40;
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
     }
 
     .bottom-nav-inner {
+      width: 100%;
       max-width: 600px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 4px;
+      align-items: center;
     }
 
     .nav-btn {
+      width: 100%;
+      min-width: 0;
       border: none;
       background: transparent;
       color: var(--text-tertiary);
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 3px;
       font-size: 11px;
       font-weight: 600;
+      white-space: nowrap;
+      text-align: center;
       cursor: pointer;
       padding: 4px 0;
     }
@@ -1846,19 +1857,10 @@
           <button class="toggle on" data-setting="quietNight" aria-label="야간 알림 제한"></button>
         </div>
       </div>
-
-      <div class="settings-card">
-        <div class="setting-title" style="margin-bottom:6px;">파트너스 링크 운영 안내</div>
-        <div class="setting-desc" style="line-height:1.6;">
-          • 2026-12-13 08:05 기준, 민혁 님 쿠팡 파트너스 계정의 판매량 많은 상품·골드박스·할인율 높은 상품에서 직접 고른 27개 특가입니다.<br/>
-          • 카드의 '최저가 보기'를 누르면 민혁 님 파트너스 단축 링크로 연결됩니다.<br/>
-          • 상품 사진은 쿠팡 대표사진을 앱 안에 내려받아 담았고, 가격은 수집 시점 기준이라 바뀔 수 있어요.
-        </div>
-      </div>
     </main>
   </div>
 
-  <!-- 하단 4탭 네비게이션 -->
+  <!-- 하단 3탭 네비게이션 -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button class="nav-btn active" data-tab="hotdeal">
