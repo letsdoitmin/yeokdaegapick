@@ -3093,22 +3093,54 @@
       }
 
       const urlInput = document.getElementById("customUrlInput");
-      const previewBox = document.getElementById("customPricePreview");
-      if (urlInput && previewBox) {
+      const detectedBox = document.getElementById("customDetectedBox");
+      const detectedTitle = document.getElementById("customDetectedTitle");
+      const detectedPrice = document.getElementById("customDetectedPrice");
+      const detectedNote = document.getElementById("customDetectedNote");
+      const targetInput = document.getElementById("customTargetInput");
+      const diffHint = document.getElementById("customDiffHint");
+
+      function updateDiffHint() {
+        if (!diffHint || !detectedPrice || !targetInput) return;
+        const cur = parseInt(detectedPrice.value, 10) || 0;
+        const tgt = parseInt(targetInput.value, 10) || 0;
+        if (cur > 0 && tgt > 0) {
+          if (tgt < cur) {
+            const pct = Math.round(((cur - tgt) / cur) * 100);
+            diffHint.style.display = "block";
+            diffHint.style.color = "#009B7F";
+            diffHint.textContent = `📉 현재가 대비 ${pct}% (${fmtWon(cur - tgt)}) 저렴할 때 알림 목표`;
+          } else {
+            diffHint.style.display = "block";
+            diffHint.style.color = "#3182F6";
+            diffHint.textContent = `✅ 현재가가 이미 목표가 이하예요!`;
+          }
+        } else {
+          diffHint.style.display = "none";
+        }
+      }
+      if (detectedPrice) detectedPrice.addEventListener("input", updateDiffHint);
+      if (targetInput) targetInput.addEventListener("input", updateDiffHint);
+
+      if (urlInput && detectedBox) {
         urlInput.addEventListener("input", () => {
           const parsed = parseCoupangShare(urlInput.value);
           if (!parsed.url) {
-            previewBox.style.display = "none";
+            detectedBox.style.display = "none";
             return;
           }
+          detectedBox.style.display = "block";
           const matched = INITIAL_DEALS.find(d => d.url && (parsed.url.includes(d.url) || d.url.includes(parsed.url)));
           if (matched) {
-            previewBox.style.display = "block";
-            previewBox.innerHTML = `✅ <b>${escapeHtml(matched.title)}</b><br/>현재가 <b style="color:#3182F6;">${fmtWon(matched.price)}</b> (역대최저가 비교 가능)`;
+            if (detectedTitle) detectedTitle.value = matched.title;
+            if (detectedPrice) detectedPrice.value = matched.price;
+            if (detectedNote) detectedNote.innerHTML = `✅ 역대가픽 DB에서 제품명과 현재가(<b>${fmtWon(matched.price)}</b>)를 자동으로 불러왔어요.`;
           } else {
-            previewBox.style.display = "block";
-            previewBox.innerHTML = `🔗 쿠팡 링크 인식됨 (${escapeHtml(parsed.title)})<br/><span style="color:var(--text-tertiary);">신규 상품의 실시간 현재가는 쿠팡 API 승인 후 자동 표시됩니다.</span>`;
+            if (detectedTitle) detectedTitle.value = parsed.title;
+            if (detectedPrice) detectedPrice.value = "";
+            if (detectedNote) detectedNote.innerHTML = `⚠️ 쿠팡 보안 차단(403)으로 미등록 상품의 실시간 현재가는 자동 조회가 제한돼요. 방금 보신 현재가를 넣으시면 목표가와 비교해 드립니다. (API 승인 후 완전 자동화 예정)`;
           }
+          updateDiffHint();
         });
       }
 
@@ -3117,6 +3149,8 @@
         addForm.addEventListener("submit", (e) => {
           e.preventDefault();
           const rawInput = document.getElementById("customUrlInput").value.trim();
+          const titleOverride = detectedTitle ? detectedTitle.value.trim() : "";
+          const curOverride = detectedPrice ? parseInt(detectedPrice.value, 10) || 0 : 0;
           const targetPrice = parseInt(document.getElementById("customTargetInput").value, 10);
           const errEl = document.getElementById("customFormErr");
           const parsed = parseCoupangShare(rawInput);
@@ -3131,24 +3165,25 @@
           if (errEl) errEl.style.display = "none";
           const matched = INITIAL_DEALS.find(d => d.url && (parsed.url.includes(d.url) || d.url.includes(parsed.url)));
           const id = "custom_" + Date.now();
-          const curPrice = matched ? matched.price : targetPrice;
+          const curPrice = curOverride > 0 ? curOverride : (matched ? matched.price : targetPrice);
+          const finalTitle = titleOverride || (matched ? matched.title : parsed.title);
           const newDeal = {
             id,
-            title: matched ? matched.title : parsed.title,
+            title: finalTitle,
             category: "직접추가",
             emoji: "🔎",
             image: matched ? matched.image : "",
             isCustom: true,
-            isLowest: matched ? matched.price <= targetPrice : false,
+            isLowest: curPrice <= targetPrice,
             isGoldbox: false,
             rocket: matched ? matched.rocket : false,
             price: curPrice,
-            origPrice: matched ? matched.origPrice : targetPrice,
+            origPrice: matched ? matched.origPrice : curPrice,
             targetPrice,
-            unitText: matched
-              ? `현재가 ${fmtWon(matched.price)} · 목표가 ${fmtWon(targetPrice)}`
+            unitText: curOverride > 0 || matched
+              ? `현재가 ${fmtWon(curPrice)} · 목표가 ${fmtWon(targetPrice)}`
               : `목표가 ${fmtWon(targetPrice)} · 자동 추적 대기`,
-            history: matched ? [...matched.history] : [targetPrice, targetPrice],
+            history: matched ? [...matched.history] : [curPrice, curPrice],
             url: safeUrl(parsed.url),
             popular: 999
           };
@@ -3158,7 +3193,8 @@
           localStorage.setItem("fav_" + id, "1");
           syncDealsList();
           addForm.reset();
-          if (previewBox) previewBox.style.display = "none";
+          if (detectedBox) detectedBox.style.display = "none";
+          if (diffHint) diffHint.style.display = "none";
           if (addModalEl) addModalEl.classList.remove("open");
           renderAll();
         });
@@ -3311,13 +3347,25 @@
       </div>
       <form id="addCustomForm">
         <div class="custom-form-group">
-          <label class="custom-label" for="customUrlInput">쿠팡 상품 링크 *</label>
+          <label class="custom-label" for="customUrlInput">1. 쿠팡 상품 링크 *</label>
           <input type="text" id="customUrlInput" class="custom-input" placeholder="쿠팡에서 복사한 링크를 그대로 붙여넣으세요" required />
-          <div id="customPricePreview" style="display:none; margin-top:8px; padding:10px 12px; border-radius:12px; background:var(--bg); border:1px solid var(--border); font-size:12px; line-height:1.5;"></div>
+        </div>
+        <div id="customDetectedBox" style="display:none; margin-bottom:12px; padding:12px; border-radius:14px; background:var(--bg); border:1px solid var(--border);">
+          <div style="font-size:12px; font-weight:800; color:var(--text-primary); margin-bottom:8px;">📦 확인된 상품 정보 · 현재가</div>
+          <div class="custom-form-group" style="margin-bottom:8px;">
+            <label class="custom-label" for="customDetectedTitle" style="font-size:11.5px;">제품명</label>
+            <input type="text" id="customDetectedTitle" class="custom-input" style="background:var(--surface); padding:9px 11px; font-size:13px;" />
+          </div>
+          <div class="custom-form-group" style="margin-bottom:6px;">
+            <label class="custom-label" for="customDetectedPrice" style="font-size:11.5px;">현재 가격 (원)</label>
+            <input type="number" id="customDetectedPrice" class="custom-input" placeholder="현재가 확인 시 입력" min="100" style="background:var(--surface); padding:9px 11px; font-size:13px;" />
+          </div>
+          <div id="customDetectedNote" style="font-size:11px; color:var(--text-secondary); line-height:1.45;"></div>
         </div>
         <div class="custom-form-group">
-          <label class="custom-label" for="customTargetInput">목표 가격 (원) *</label>
+          <label class="custom-label" for="customTargetInput">2. 내가 원하는 목표가 (원) *</label>
           <input type="number" id="customTargetInput" class="custom-input" placeholder="예: 25900" min="100" required />
+          <div id="customDiffHint" style="display:none; margin-top:6px; font-size:12px; font-weight:700;"></div>
         </div>
         <div id="customFormErr" style="display:none; color:#F04452; font-size:12px; font-weight:600; margin-bottom:8px;"></div>
         <button type="submit" class="custom-submit-btn">관심상품에 추가하기</button>
