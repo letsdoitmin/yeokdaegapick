@@ -954,14 +954,14 @@
     .install-pill-btn {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 7px 12px;
+      gap: 5px;
+      padding: 10px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(49, 130, 246, 0.28);
-      background: rgba(49, 130, 246, 0.1);
+      border: 1px solid rgba(49, 130, 246, 0.35);
+      background: rgba(49, 130, 246, 0.12);
       color: #3182F6;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -970,18 +970,18 @@
 
     /* 히어로 아래 앱 설치 유도 배너 */
     .install-banner-wrap {
-      padding: 0 16px 10px;
+      padding: 0 16px 12px;
     }
     .install-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 16px;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
       background: var(--surface);
       border: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
     .install-banner-left {
       display: flex;
@@ -1015,13 +1015,13 @@
     }
     .install-cta-btn {
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
       background: #3182F6;
       color: #FFFFFF;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 14.5px;
       font-weight: 700;
-      padding: 8px 12px;
+      padding: 11px 18px;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -2918,7 +2918,7 @@
       });
     }
 
-    (function initPwaInstall() {
+    function initPwaInstall() {
       const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
       const headerBtn = document.getElementById("headerInstallBtn");
       const bannerWrap = document.getElementById("installBannerWrap");
@@ -3005,7 +3005,12 @@
           if (e.target === modal) modal.classList.remove("open");
         });
       }
-    })();
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initPwaInstall);
+    } else {
+      initPwaInstall();
+    }
   </script>
   <!-- 홈 화면 추가 안내 모달 -->
   <div class="pwa-modal-backdrop" id="pwaGuideModal">
