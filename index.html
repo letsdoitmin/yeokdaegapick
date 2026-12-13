@@ -3170,6 +3170,22 @@
       initCustomAdd();
     }
     function parseCoupangShare(raw) {
+      const text = String(raw || "").trim();
+      const urlMatch = text.match(/https?:\/\/[^\s]+/i);
+      const url = urlMatch ? urlMatch[0] : "";
+      let extractedTitle = text.replace(/https?:\/\/[^\s]+/gi, "")
+        .replace(/쿠팡을\s*추천합니다!?/g, "")
+        .replace(/\[?쿠팡\]?/g, "")
+        .replace(/이\s*상품\s*어때요\??/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (!extractedTitle && url) {
+        const prodMatch = url.match(/\/products\/(\d+)/i);
+        if (prodMatch) extractedTitle = "쿠팡 관심상품 #" + prodMatch[1];
+        else extractedTitle = "내가 추가한 쿠팡 상품";
+      }
+      return { url, title: extractedTitle };
+    }
 
     // 새 탭 열기 보정 (동적으로 추가되는 쿠팡 링크 포함)
     function secureExternalLinks() {
