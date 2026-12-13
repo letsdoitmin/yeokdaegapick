@@ -408,8 +408,12 @@ def build() -> str:
     # JS 템플릿이 만드는 링크
     s = s.replace('<a class="buy-btn" href="${d.url}">최저가 보기</a>',
                   '<a class="buy-btn" href="${d.url}"' + REL + '>최저가 보기</a>')
+    s = s.replace('<a class="buy-btn" href="${hrefUrl}">최저가 보기</a>',
+                  '<a class="buy-btn" href="${hrefUrl}"' + REL + '>최저가 보기</a>')
     s = s.replace('<a class="full-cta" href="${d.url}">쿠팡에서 최저가로 구매하기</a>',
                   '<a class="full-cta" href="${d.url}"' + REL + '>쿠팡에서 최저가로 구매하기</a>')
+    s = s.replace('<a class="full-cta" href="${escapeHtml(safeUrl(d.url))}">${d.isCustom ? \'쿠팡에서 현재가 확인하기\' : \'쿠팡에서 최저가로 구매하기\'}</a>',
+                  '<a class="full-cta" href="${escapeHtml(safeUrl(d.url))}"' + REL + '>${d.isCustom ? \'쿠팡에서 현재가 확인하기\' : \'쿠팡에서 최저가로 구매하기\'}</a>')
 
     if "secureExternalLinks" not in s:
         s = s.replace("    renderAll();\n  </script>", SECURE_JS)

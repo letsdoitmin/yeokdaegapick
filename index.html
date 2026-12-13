@@ -921,6 +921,103 @@
       opacity: 0.72;
       font-variant-numeric: tabular-nums;
     }
+
+    /* 직접 추가 상품 + 가격 트래킹 UI */
+    .add-custom-btn {
+      border: none;
+      border-radius: 999px;
+      background: #3182F6;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .badge-custom {
+      background: rgba(49, 130, 246, 0.12);
+      color: #3182F6;
+    }
+    .badge-target-hit {
+      background: rgba(0, 180, 147, 0.14);
+      color: #009B7F;
+    }
+    .custom-form-group {
+      margin-bottom: 12px;
+    }
+    .custom-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .custom-input {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      padding: 11px 12px;
+      outline: none;
+    }
+    .custom-input:focus {
+      border-color: #3182F6;
+    }
+    .custom-submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      background: #3182F6;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .custom-track-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .custom-track-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .custom-track-btn {
+      border: none;
+      border-radius: 12px;
+      background: #3182F6;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0 16px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .custom-delete-btn {
+      width: 100%;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text-tertiary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px;
+      cursor: pointer;
+    }
     /* ===== 웹 배포용 보완 (build_web.py가 추가) ===== */
     /* 데스크톱 넓은 화면: 3열 그리드 */
     @media (min-width: 1080px) {
@@ -2023,6 +2120,7 @@
     <main id="tab-fav" class="hidden">
       <div class="section-toolbar">
         <span class="section-count" id="favCountText">찜한 상품 0개</span>
+        <button type="button" class="add-custom-btn" id="openAddCustomBtn">+ 원하는 상품 추가</button>
       </div>
       <section class="deal-grid" id="favGrid"></section>
     </main>
@@ -2548,10 +2646,36 @@
     ];;
 
     let deals = [...INITIAL_DEALS];
-    try {
-      const savedCustom = localStorage.getItem("custom_deals_v1");
-      if (savedCustom) deals = [...JSON.parse(savedCustom), ...INITIAL_DEALS];
-    } catch (_) {}
+    function loadCustomDeals() {
+      try {
+        const saved = localStorage.getItem("custom_deals_v1");
+        const parsed = saved ? JSON.parse(saved) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+    function saveCustomDeals(list) {
+      localStorage.setItem("custom_deals_v1", JSON.stringify(list));
+    }
+    function syncDealsList() {
+      deals = [...loadCustomDeals(), ...INITIAL_DEALS];
+    }
+    syncDealsList();
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    function safeUrl(raw) {
+      const s = String(raw || "").trim();
+      if (/^https?:\/\//i.test(s)) return s;
+      return "https://www.coupang.com/";
+    }
 
     let activeCat = "전체";
     let activeSort = "popular";
@@ -2700,36 +2824,40 @@
         return staticEl;
       }
       const disc = calcDisc(d);
+      const safeTitle = escapeHtml(d.title);
+      const hrefUrl = escapeHtml(safeUrl(d.url));
+      const targetHit = d.isCustom && d.targetPrice > 0 && d.price <= d.targetPrice;
       const el = document.createElement("article");
       el.className = "deal-card";
       el.innerHTML = `
         <div class="deal-top">
           <div class="deal-thumb">
-            ${d.image ? `<img class="deal-thumb-img" src="${d.image}" alt="${d.title}" loading="lazy" onerror="this.remove()" />` : `<span>${d.emoji}</span>`}
+            ${d.image ? `<img class="deal-thumb-img" src="${escapeHtml(d.image)}" alt="${safeTitle}" loading="lazy" onerror="this.remove()" />` : `<span>${d.emoji || '🔎'}</span>`}
             ${d.rocket ? '<span class="rocket-tag">로켓배송</span>' : ''}
           </div>
           <div class="deal-info">
             <div class="badge-row">
-              ${d.isLowest ? '<span class="badge badge-lowest">역대최저가</span>' : '<span class="badge badge-timing">구매타이밍</span>'}
+              ${d.isCustom ? '<span class="badge badge-custom">직접 추가</span>' : ''}
+              ${targetHit ? '<span class="badge badge-target-hit">목표가 달성</span>' : (d.isLowest ? '<span class="badge badge-lowest">역대최저가</span>' : '<span class="badge badge-timing">가격 추적</span>')}
               ${d.isGoldbox ? '<span class="badge badge-gold">골드박스</span>' : ''}
             </div>
-            <h2 class="deal-title">${d.title}</h2>
+            <h2 class="deal-title">${safeTitle}</h2>
             <div class="price-row">
               ${disc > 0 ? `<span class="discount-pct">${disc}%</span>` : ''}
               <span class="current-price">${fmtWon(d.price)}</span>
               ${d.origPrice > d.price ? `<span class="orig-price">${fmtWon(d.origPrice)}</span>` : ''}
             </div>
-            <div class="unit-price">${d.unitText || d.category}</div>
+            <div class="unit-price">${escapeHtml(d.unitText || d.category)}</div>
           </div>
         </div>
         <div class="deal-bottom">
           <div class="spark-wrap">
             ${sparkSvg(d.history, d.isLowest)}
-            <span class="spark-label">${d.isLowest ? '지금이 최저가' : '평균가 이하'}</span>
+            <span class="spark-label">${d.isCustom ? `기록 ${d.history.length}회` : (d.isLowest ? '지금이 최저가' : '평균가 이하')}</span>
           </div>
           <div class="card-actions">
             <button class="fav-btn ${fav ? 'active' : ''}" aria-label="관심상품">${fav ? '♥' : '♡'}</button>
-            <a class="buy-btn" href="${d.url}" target="_blank" rel="noopener noreferrer">최저가 보기</a>
+            <a class="buy-btn" href="${hrefUrl}" target="_blank" rel="noopener noreferrer">최저가 보기</a>
           </div>
         </div>
       `;
@@ -2789,7 +2917,9 @@
       const grid = document.getElementById("favGrid");
       grid.innerHTML = "";
       if (list.length === 0) {
-        grid.innerHTML = `<div class="empty-state">아직 찜한 상품이 없어요.<br/>하트(♡)를 눌러 가격 하락 알림을 받아보세요.</div>`;
+        grid.innerHTML = `<div class="empty-state">아직 찜한 상품이 없어요.<br/>하트(♡)를 누르거나 원하는 쿠팡 상품을 직접 추가해 보세요.<br/><br/><button type="button" class="add-custom-btn" id="emptyAddCustomBtn">+ 원하는 상품 추가하기</button></div>`;
+        const emptyBtn = document.getElementById("emptyAddCustomBtn");
+        if (emptyBtn) emptyBtn.addEventListener("click", openAddCustomModal);
         return;
       }
       list.forEach(d => grid.appendChild(createCard(d)));
@@ -2840,11 +2970,58 @@
           </div>
         </div>
         <div style="font-size:11px; color:var(--text-tertiary); text-align:center; line-height:1.5;">
-          쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.<br/>
-          가격은 12.13 08:05 수집 기준이며 변동될 수 있어요. 가격 추이는 참고용 가격 변동 그래프입니다.
+          ${d.isCustom ? '직접 추가한 상품은 내 브라우저에 저장돼요. (실시간 자동 추적은 추후 연동 예정)' : '쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.<br/>가격은 12.13 08:05 수집 기준이며 변동될 수 있어요. 가격 추이는 참고용 가격 변동 그래프입니다.'}
         </div>
-        ${STATIC_CARD_MAP.has(d.id) ? "" : `<a class="full-cta" href="${d.url}" target="_blank" rel="noopener noreferrer">쿠팡에서 최저가로 구매하기</a>`}
+        ${d.isCustom ? `
+          <div class="custom-track-box">
+            <div style="font-size:12.5px; font-weight:700; color:var(--text-primary);">📉 현재 가격 기록하기 ${d.targetPrice > 0 ? `(목표가 ${fmtWon(d.targetPrice)})` : ''}</div>
+            <div class="custom-track-row">
+              <input type="number" class="custom-input" id="trackPriceInput" placeholder="새로 확인한 가격(원)" value="${d.price}" min="100" />
+              <button type="button" class="custom-track-btn" id="trackPriceSaveBtn">기록</button>
+            </div>
+            <button type="button" class="custom-delete-btn" id="deleteCustomBtn">이 추가 상품 삭제하기</button>
+          </div>
+        ` : ''}
+        ${STATIC_CARD_MAP.has(d.id) ? "" : `<a class="full-cta" href="${escapeHtml(safeUrl(d.url))}" target="_blank" rel="noopener noreferrer">${d.isCustom ? '쿠팡에서 현재가 확인하기' : '쿠팡에서 최저가로 구매하기'}</a>`}
       `;
+      if (d.isCustom) {
+        const saveBtn = document.getElementById("trackPriceSaveBtn");
+        const priceInput = document.getElementById("trackPriceInput");
+        const delBtn = document.getElementById("deleteCustomBtn");
+        if (saveBtn && priceInput) {
+          saveBtn.addEventListener("click", () => {
+            const np = parseInt(priceInput.value, 10);
+            if (!np || np <= 0) return;
+            const list = loadCustomDeals();
+            const target = list.find(item => item.id === d.id);
+            if (target) {
+              target.history = [...(target.history || [target.price]), np].slice(-30);
+              target.price = np;
+              if (np > (target.origPrice || 0)) target.origPrice = np;
+              const minVal = Math.min(...target.history);
+              target.isLowest = np <= minVal;
+              target.unitText = target.targetPrice > 0 && np <= target.targetPrice
+                ? `목표가 달성! · 최저 ${fmtWon(minVal)}`
+                : `역대 최저 기록 ${fmtWon(minVal)}`;
+              saveCustomDeals(list);
+              syncDealsList();
+              renderAll();
+              const updated = deals.find(item => item.id === d.id);
+              if (updated) openDetail(updated);
+            }
+          });
+        }
+        if (delBtn) {
+          delBtn.addEventListener("click", () => {
+            const list = loadCustomDeals().filter(item => item.id !== d.id);
+            saveCustomDeals(list);
+            localStorage.removeItem("fav_" + d.id);
+            syncDealsList();
+            document.getElementById("detailModal").classList.remove("open");
+            renderAll();
+          });
+        }
+      }
       document.querySelectorAll("#detailStaticCtas .full-cta").forEach(btn => {
         btn.style.display = btn.dataset.ctaId === d.id ? "flex" : "none";
       });
@@ -2898,6 +3075,69 @@
     document.getElementById("detailModal").addEventListener("click", (e) => {
       if (e.target.id === "detailModal") e.target.classList.remove("open");
     });
+
+    function openAddCustomModal() {
+      const m = document.getElementById("addCustomModal");
+      if (m) m.classList.add("open");
+    }
+    const openAddBtn = document.getElementById("openAddCustomBtn");
+    if (openAddBtn) openAddBtn.addEventListener("click", openAddCustomModal);
+
+    const addModalEl = document.getElementById("addCustomModal");
+    const closeAddBtn = document.getElementById("closeAddCustomBtn");
+    if (closeAddBtn && addModalEl) {
+      closeAddBtn.addEventListener("click", () => addModalEl.classList.remove("open"));
+      addModalEl.addEventListener("click", (e) => {
+        if (e.target === addModalEl) addModalEl.classList.remove("open");
+      });
+    }
+
+    const addForm = document.getElementById("addCustomForm");
+    if (addForm) {
+      addForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("customTitleInput").value.trim();
+        const urlRaw = document.getElementById("customUrlInput").value.trim();
+        const price = parseInt(document.getElementById("customPriceInput").value, 10);
+        const targetPrice = parseInt(document.getElementById("customTargetInput").value, 10) || 0;
+        const errEl = document.getElementById("customFormErr");
+        if (!title || !price || price <= 0) {
+          if (errEl) { errEl.textContent = "상품명과 현재 가격을 입력해 주세요."; errEl.style.display = "block"; }
+          return;
+        }
+        if (urlRaw && !/^https?:\/\//i.test(urlRaw)) {
+          if (errEl) { errEl.textContent = "링크는 https:// 로 시작하는 주소를 입력해 주세요."; errEl.style.display = "block"; }
+          return;
+        }
+        if (errEl) errEl.style.display = "none";
+        const id = "custom_" + Date.now();
+        const newDeal = {
+          id,
+          title,
+          category: "직접추가",
+          emoji: "🔎",
+          isCustom: true,
+          isLowest: true,
+          isGoldbox: false,
+          rocket: false,
+          price,
+          origPrice: targetPrice > price ? targetPrice : price,
+          targetPrice,
+          unitText: targetPrice > 0 ? `목표가 ${fmtWon(targetPrice)} · 최저 ${fmtWon(price)}` : `역대 최저 기록 ${fmtWon(price)}`,
+          history: [price, price],
+          url: safeUrl(urlRaw || "https://www.coupang.com/"),
+          popular: 999
+        };
+        const list = loadCustomDeals();
+        list.unshift(newDeal);
+        saveCustomDeals(list);
+        localStorage.setItem("fav_" + id, "1");
+        syncDealsList();
+        addForm.reset();
+        if (addModalEl) addModalEl.classList.remove("open");
+        renderAll();
+      });
+    }
 
     // 새 탭 열기 보정 (동적으로 추가되는 쿠팡 링크 포함)
     function secureExternalLinks() {
@@ -3012,6 +3252,41 @@
       initPwaInstall();
     }
   </script>
+
+  <!-- 원하는 상품 직접 추가 모달 -->
+  <div class="modal-backdrop" id="addCustomModal">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+        <h2 style="margin:0; font-size:17px; font-weight:800;">🔎 원하는 상품 추가</h2>
+        <button type="button" id="closeAddCustomBtn" style="border:none; background:transparent; color:var(--text-tertiary); font-size:18px; cursor:pointer; padding:4px;">✕</button>
+      </div>
+      <form id="addCustomForm">
+        <div class="custom-form-group">
+          <label class="custom-label" for="customTitleInput">상품명 *</label>
+          <input type="text" id="customTitleInput" class="custom-input" placeholder="예: 애플 에어팟 프로 2세대" required />
+        </div>
+        <div class="custom-form-group">
+          <label class="custom-label" for="customUrlInput">쿠팡 상품 링크 (선택)</label>
+          <input type="url" id="customUrlInput" class="custom-input" placeholder="https://www.coupang.com/vp/products/..." />
+        </div>
+        <div class="custom-form-group">
+          <label class="custom-label" for="customPriceInput">현재 가격 (원) *</label>
+          <input type="number" id="customPriceInput" class="custom-input" placeholder="예: 289000" min="100" required />
+        </div>
+        <div class="custom-form-group">
+          <label class="custom-label" for="customTargetInput">목표 최저가 (원, 선택)</label>
+          <input type="number" id="customTargetInput" class="custom-input" placeholder="예: 259000" min="100" />
+        </div>
+        <div id="customFormErr" style="display:none; color:#F04452; font-size:12px; font-weight:600; margin-bottom:8px;"></div>
+        <div style="font-size:11.5px; color:var(--text-tertiary); line-height:1.5; margin-bottom:10px;">
+          • 관심상품에 바로 담기며, 상세 화면에서 현재가를 새로 기록해 최저가 그래프를 추적할 수 있어요.<br/>
+          • 실시간 자동 가격 추적 기능은 추후 업데이트될 예정입니다.
+        </div>
+        <button type="submit" class="custom-submit-btn">관심상품에 추가하기</button>
+      </form>
+    </div>
+  </div>
   <!-- 홈 화면 추가 안내 모달 -->
   <div class="pwa-modal-backdrop" id="pwaGuideModal">
     <div class="pwa-sheet">
