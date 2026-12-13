@@ -3080,81 +3080,96 @@
       const m = document.getElementById("addCustomModal");
       if (m) m.classList.add("open");
     }
-    const openAddBtn = document.getElementById("openAddCustomBtn");
-    if (openAddBtn) openAddBtn.addEventListener("click", openAddCustomModal);
-
-    const addModalEl = document.getElementById("addCustomModal");
-    const closeAddBtn = document.getElementById("closeAddCustomBtn");
-    if (closeAddBtn && addModalEl) {
-      closeAddBtn.addEventListener("click", () => addModalEl.classList.remove("open"));
-      addModalEl.addEventListener("click", (e) => {
-        if (e.target === addModalEl) addModalEl.classList.remove("open");
-      });
-    }
-
-    function parseCoupangShare(raw) {
-      const text = String(raw || "").trim();
-      const urlMatch = text.match(/https?:\/\/[^\s]+/i);
-      const url = urlMatch ? urlMatch[0] : "";
-      let extractedTitle = text.replace(/https?:\/\/[^\s]+/gi, "")
-        .replace(/쿠팡을\s*추천합니다!?/g, "")
-        .replace(/\[?쿠팡\]?/g, "")
-        .replace(/이\s*상품\s*어때요\??/g, "")
-        .replace(/\s+/g, " ")
-        .trim();
-      if (!extractedTitle && url) {
-        const prodMatch = url.match(/\/products\/(\d+)/i);
-        if (prodMatch) extractedTitle = "쿠팡 관심상품 #" + prodMatch[1];
-        else extractedTitle = "내가 추가한 쿠팡 상품";
+    function initCustomAdd() {
+      const addModalEl = document.getElementById("addCustomModal");
+      const closeAddBtn = document.getElementById("closeAddCustomBtn");
+      const openAddBtn = document.getElementById("openAddCustomBtn");
+      if (openAddBtn) openAddBtn.addEventListener("click", openAddCustomModal);
+      if (closeAddBtn && addModalEl) {
+        closeAddBtn.addEventListener("click", () => addModalEl.classList.remove("open"));
+        addModalEl.addEventListener("click", (e) => {
+          if (e.target === addModalEl) addModalEl.classList.remove("open");
+        });
       }
-      return { url, title: extractedTitle };
-    }
 
-    const addForm = document.getElementById("addCustomForm");
-    if (addForm) {
-      addForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const rawInput = document.getElementById("customUrlInput").value.trim();
-        const targetPrice = parseInt(document.getElementById("customTargetInput").value, 10);
-        const errEl = document.getElementById("customFormErr");
-        const parsed = parseCoupangShare(rawInput);
-        if (!parsed.url || !/coupang\.com/i.test(parsed.url)) {
-          if (errEl) { errEl.textContent = "올바른 쿠팡 상품 링크(coupang.com)를 붙여넣어 주세요."; errEl.style.display = "block"; }
-          return;
-        }
-        if (!targetPrice || targetPrice <= 0) {
-          if (errEl) { errEl.textContent = "원하는 목표 가격(원)을 입력해 주세요."; errEl.style.display = "block"; }
-          return;
-        }
-        if (errEl) errEl.style.display = "none";
-        const id = "custom_" + Date.now();
-        const newDeal = {
-          id,
-          title: parsed.title,
-          category: "직접추가",
-          emoji: "🔎",
-          isCustom: true,
-          isLowest: false,
-          isGoldbox: false,
-          rocket: false,
-          price: targetPrice,
-          origPrice: targetPrice,
-          targetPrice,
-          unitText: `목표가 ${fmtWon(targetPrice)} · 링크에서 자동 반영`,
-          history: [targetPrice, targetPrice],
-          url: safeUrl(parsed.url),
-          popular: 999
-        };
-        const list = loadCustomDeals();
-        list.unshift(newDeal);
-        saveCustomDeals(list);
-        localStorage.setItem("fav_" + id, "1");
-        syncDealsList();
-        addForm.reset();
-        if (addModalEl) addModalEl.classList.remove("open");
-        renderAll();
-      });
+      const urlInput = document.getElementById("customUrlInput");
+      const previewBox = document.getElementById("customPricePreview");
+      if (urlInput && previewBox) {
+        urlInput.addEventListener("input", () => {
+          const parsed = parseCoupangShare(urlInput.value);
+          if (!parsed.url) {
+            previewBox.style.display = "none";
+            return;
+          }
+          const matched = INITIAL_DEALS.find(d => d.url && (parsed.url.includes(d.url) || d.url.includes(parsed.url)));
+          if (matched) {
+            previewBox.style.display = "block";
+            previewBox.innerHTML = `✅ <b>${escapeHtml(matched.title)}</b><br/>현재가 <b style="color:#3182F6;">${fmtWon(matched.price)}</b> (역대최저가 비교 가능)`;
+          } else {
+            previewBox.style.display = "block";
+            previewBox.innerHTML = `🔗 쿠팡 링크 인식됨 (${escapeHtml(parsed.title)})<br/><span style="color:var(--text-tertiary);">신규 상품의 실시간 현재가는 쿠팡 API 승인 후 자동 표시됩니다.</span>`;
+          }
+        });
+      }
+
+      const addForm = document.getElementById("addCustomForm");
+      if (addForm) {
+        addForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const rawInput = document.getElementById("customUrlInput").value.trim();
+          const targetPrice = parseInt(document.getElementById("customTargetInput").value, 10);
+          const errEl = document.getElementById("customFormErr");
+          const parsed = parseCoupangShare(rawInput);
+          if (!parsed.url || !/(coupang\.com|coupa\.ng)/i.test(parsed.url)) {
+            if (errEl) { errEl.textContent = "올바른 쿠팡 상품 링크(coupang.com 또는 coupa.ng)를 붙여넣어 주세요."; errEl.style.display = "block"; }
+            return;
+          }
+          if (!targetPrice || targetPrice <= 0) {
+            if (errEl) { errEl.textContent = "원하는 목표 가격(원)을 입력해 주세요."; errEl.style.display = "block"; }
+            return;
+          }
+          if (errEl) errEl.style.display = "none";
+          const matched = INITIAL_DEALS.find(d => d.url && (parsed.url.includes(d.url) || d.url.includes(parsed.url)));
+          const id = "custom_" + Date.now();
+          const curPrice = matched ? matched.price : targetPrice;
+          const newDeal = {
+            id,
+            title: matched ? matched.title : parsed.title,
+            category: "직접추가",
+            emoji: "🔎",
+            image: matched ? matched.image : "",
+            isCustom: true,
+            isLowest: matched ? matched.price <= targetPrice : false,
+            isGoldbox: false,
+            rocket: matched ? matched.rocket : false,
+            price: curPrice,
+            origPrice: matched ? matched.origPrice : targetPrice,
+            targetPrice,
+            unitText: matched
+              ? `현재가 ${fmtWon(matched.price)} · 목표가 ${fmtWon(targetPrice)}`
+              : `목표가 ${fmtWon(targetPrice)} · 자동 추적 대기`,
+            history: matched ? [...matched.history] : [targetPrice, targetPrice],
+            url: safeUrl(parsed.url),
+            popular: 999
+          };
+          const list = loadCustomDeals();
+          list.unshift(newDeal);
+          saveCustomDeals(list);
+          localStorage.setItem("fav_" + id, "1");
+          syncDealsList();
+          addForm.reset();
+          if (previewBox) previewBox.style.display = "none";
+          if (addModalEl) addModalEl.classList.remove("open");
+          renderAll();
+        });
+      }
     }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initCustomAdd);
+    } else {
+      initCustomAdd();
+    }
+    function parseCoupangShare(raw) {
 
     // 새 탭 열기 보정 (동적으로 추가되는 쿠팡 링크 포함)
     function secureExternalLinks() {
@@ -3282,6 +3297,7 @@
         <div class="custom-form-group">
           <label class="custom-label" for="customUrlInput">쿠팡 상품 링크 *</label>
           <input type="text" id="customUrlInput" class="custom-input" placeholder="쿠팡에서 복사한 링크를 그대로 붙여넣으세요" required />
+          <div id="customPricePreview" style="display:none; margin-top:8px; padding:10px 12px; border-radius:12px; background:var(--bg); border:1px solid var(--border); font-size:12px; line-height:1.5;"></div>
         </div>
         <div class="custom-form-group">
           <label class="custom-label" for="customTargetInput">목표 가격 (원) *</label>
