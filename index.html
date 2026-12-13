@@ -3092,40 +3092,57 @@
       });
     }
 
+    function parseCoupangShare(raw) {
+      const text = String(raw || "").trim();
+      const urlMatch = text.match(/https?:\/\/[^\s]+/i);
+      const url = urlMatch ? urlMatch[0] : "";
+      let extractedTitle = text.replace(/https?:\/\/[^\s]+/gi, "")
+        .replace(/쿠팡을\s*추천합니다!?/g, "")
+        .replace(/\[?쿠팡\]?/g, "")
+        .replace(/이\s*상품\s*어때요\??/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (!extractedTitle && url) {
+        const prodMatch = url.match(/\/products\/(\d+)/i);
+        if (prodMatch) extractedTitle = "쿠팡 관심상품 #" + prodMatch[1];
+        else extractedTitle = "내가 추가한 쿠팡 상품";
+      }
+      return { url, title: extractedTitle };
+    }
+
     const addForm = document.getElementById("addCustomForm");
     if (addForm) {
       addForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const title = document.getElementById("customTitleInput").value.trim();
-        const urlRaw = document.getElementById("customUrlInput").value.trim();
-        const price = parseInt(document.getElementById("customPriceInput").value, 10);
-        const targetPrice = parseInt(document.getElementById("customTargetInput").value, 10) || 0;
+        const rawInput = document.getElementById("customUrlInput").value.trim();
+        const targetPrice = parseInt(document.getElementById("customTargetInput").value, 10);
         const errEl = document.getElementById("customFormErr");
-        if (!title || !price || price <= 0) {
-          if (errEl) { errEl.textContent = "상품명과 현재 가격을 입력해 주세요."; errEl.style.display = "block"; }
+        const parsed = parseCoupangShare(rawInput);
+        if (!parsed.url || !/coupang\.com/i.test(parsed.url)) {
+          if (errEl) { errEl.textContent = "올바른 쿠팡 상품 링크(coupang.com)를 붙여넣어 주세요."; errEl.style.display = "block"; }
           return;
         }
-        if (urlRaw && !/^https?:\/\//i.test(urlRaw)) {
-          if (errEl) { errEl.textContent = "링크는 https:// 로 시작하는 주소를 입력해 주세요."; errEl.style.display = "block"; }
+        if (!targetPrice || targetPrice <= 0) {
+          if (errEl) { errEl.textContent = "원하는 목표 가격(원)을 입력해 주세요."; errEl.style.display = "block"; }
           return;
         }
         if (errEl) errEl.style.display = "none";
         const id = "custom_" + Date.now();
         const newDeal = {
           id,
-          title,
+          title: parsed.title,
           category: "직접추가",
           emoji: "🔎",
           isCustom: true,
-          isLowest: true,
+          isLowest: false,
           isGoldbox: false,
           rocket: false,
-          price,
-          origPrice: targetPrice > price ? targetPrice : price,
+          price: targetPrice,
+          origPrice: targetPrice,
           targetPrice,
-          unitText: targetPrice > 0 ? `목표가 ${fmtWon(targetPrice)} · 최저 ${fmtWon(price)}` : `역대 최저 기록 ${fmtWon(price)}`,
-          history: [price, price],
-          url: safeUrl(urlRaw || "https://www.coupang.com/"),
+          unitText: `목표가 ${fmtWon(targetPrice)} · 링크에서 자동 반영`,
+          history: [targetPrice, targetPrice],
+          url: safeUrl(parsed.url),
           popular: 999
         };
         const list = loadCustomDeals();
@@ -3263,27 +3280,22 @@
       </div>
       <form id="addCustomForm">
         <div class="custom-form-group">
-          <label class="custom-label" for="customTitleInput">상품명 *</label>
-          <input type="text" id="customTitleInput" class="custom-input" placeholder="예: 애플 에어팟 프로 2세대" required />
+          <label class="custom-label" for="customUrlInput">쿠팡 상품 링크 *</label>
+          <input type="text" id="customUrlInput" class="custom-input" placeholder="쿠팡에서 복사한 링크를 그대로 붙여넣으세요" required />
         </div>
         <div class="custom-form-group">
-          <label class="custom-label" for="customUrlInput">쿠팡 상품 링크 (선택)</label>
-          <input type="url" id="customUrlInput" class="custom-input" placeholder="https://www.coupang.com/vp/products/..." />
-        </div>
-        <div class="custom-form-group">
-          <label class="custom-label" for="customPriceInput">현재 가격 (원) *</label>
-          <input type="number" id="customPriceInput" class="custom-input" placeholder="예: 289000" min="100" required />
-        </div>
-        <div class="custom-form-group">
-          <label class="custom-label" for="customTargetInput">목표 최저가 (원, 선택)</label>
-          <input type="number" id="customTargetInput" class="custom-input" placeholder="예: 259000" min="100" />
+          <label class="custom-label" for="customTargetInput">목표 가격 (원) *</label>
+          <input type="number" id="customTargetInput" class="custom-input" placeholder="예: 25900" min="100" required />
         </div>
         <div id="customFormErr" style="display:none; color:#F04452; font-size:12px; font-weight:600; margin-bottom:8px;"></div>
-        <div style="font-size:11.5px; color:var(--text-tertiary); line-height:1.5; margin-bottom:10px;">
-          • 관심상품에 바로 담기며, 상세 화면에서 현재가를 새로 기록해 최저가 그래프를 추적할 수 있어요.<br/>
-          • 실시간 자동 가격 추적 기능은 추후 업데이트될 예정입니다.
-        </div>
         <button type="submit" class="custom-submit-btn">관심상품에 추가하기</button>
+        <div style="margin-top:14px; padding:12px 14px; border-radius:14px; background:var(--bg); border:1px solid var(--border); font-size:12px; color:var(--text-secondary); line-height:1.6;">
+          <div style="font-weight:800; color:var(--text-primary); margin-bottom:4px;">📋 쿠팡 링크 복사 방법</div>
+          1. 쿠팡 앱에서 원하는 상품 화면으로 이동해요.<br/>
+          2. 오른쪽 위 <b>공유 아이콘(↑ 또는 ↗)</b>을 눌러 주세요.<br/>
+          3. <b>‘링크 복사’</b>를 누른 뒤, 위 칸에 그대로 붙여넣으면 돼요.<br/>
+          <span style="color:var(--text-tertiary); font-size:11px; display:block; margin-top:4px;">• 공유 문구 전체를 붙여넣어도 링크와 상품명이 자동 추출됩니다. 실시간 자동 가격 수집은 파트너스 API 연동 후 지원될 예정이에요.</span>
+        </div>
       </form>
     </div>
   </div>
