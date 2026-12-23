@@ -45,6 +45,7 @@ WEB_CSS = '''    /* ===== 웹 배포용 보완 (build_web.py가 추가) ===== */
       }
       .hotdeal-search-wrap,
       .cat-menu-wrap,
+      .top3-section,
       .section-toolbar,
       .install-banner-wrap {
         padding-left: 0;
@@ -397,7 +398,13 @@ def build() -> str:
         s = s.replace("    </header>", HEADER_BTN_HTML, 1)
 
     if 'id="installBannerWrap"' not in s:
-        s = s.replace('      </section>\n\n      <div class="cat-menu-wrap">', INSTALL_BANNER_HTML + '\n\n      <div class="cat-menu-wrap">', 1)
+        # 설치 배너는 히어로·Top3 아래, 카테고리 칩 바로 위에 넣는다.
+        banner_block = INSTALL_BANNER_HTML.split("\n", 2)[2]
+        anchor = '      <div class="cat-menu-wrap">'
+        if anchor in s and 'class="top3-section"' in s:
+            s = s.replace(anchor, banner_block + '\n\n' + anchor, 1)
+        else:
+            s = s.replace('      </section>\n\n      <div class="cat-menu-wrap">', INSTALL_BANNER_HTML + '\n\n      <div class="cat-menu-wrap">', 1)
 
     if 'id="pwaGuideModal"' not in s:
         s = s.replace("</body>", PWA_MODAL_HTML, 1)
