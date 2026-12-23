@@ -439,6 +439,7 @@ def main() -> None:
     # 간단한 자체 점검
     checks = {
         "상품 27개": html.count('<article class="deal-card"') == 27,
+        "Top3 카드 3장": html.count('<a class="top3-card"') == 3 and 'href="https://link.coupang.com/a/' in html[html.index('id="top3Section"'):html.index('id="top3Section"') + 4000],
         "Pretendard CDN": "pretendard.min.css" in html,
         "데스크톱 3열": "@media (min-width: 1080px)" in html,
         "하단 탭 3칸": "repeat(3, minmax(0, 1fr))" in html,
