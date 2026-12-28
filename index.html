@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="역대가픽 · 실시간 최저가 — 쿠팡 골드박스·역대최저가 특가를 한눈에 모아 보여주는 사이트입니다." />
-  <meta name="theme-color" content="#F2F4F6" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="역대가픽 · 실시간 최저가" />
   <meta property="og:description" content="오늘 가장 인기 있는 특가부터 — 쿠팡 골드박스·역대최저가 특가 모음" />
@@ -17,48 +17,25 @@
   <meta name="apple-mobile-web-app-title" content="역대가픽" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
+  <meta name="color-scheme" content="light" />
   <title>역대가픽 · 실시간 최저가</title>
   <style>
     :root {
-      --bg: #F2F4F6;
+      color-scheme: light;
+      --bg: #FFFFFF;
       --surface: #FFFFFF;
       --surface-alt: #F9FAFB;
+      --line: #F2F4F6;
+      --border: #E5E8EB;
       --text-primary: #191F28;
       --text-secondary: #4E5968;
       --text-tertiary: #8B95A1;
-      --border: #E5E8EB;
+      --text-caption: #6B7684;
       --blue: #3182F6;
-      --blue-soft: rgba(49, 130, 246, 0.1);
+      --blue-soft: #E8F3FF;
       --red: #F04452;
-      --red-soft: rgba(240, 68, 82, 0.1);
-      --mint: #00B493;
-      --mint-soft: rgba(0, 180, 147, 0.12);
-      --amber: #F59E0B;
-      --amber-soft: rgba(245, 158, 11, 0.12);
-      --shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-      --nav-bg: rgba(255, 255, 255, 0.92);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #101012;
-        --surface: #1C1C20;
-        --surface-alt: #25252A;
-        --text-primary: #F2F4F6;
-        --text-secondary: #B0B8C1;
-        --text-tertiary: #6B7684;
-        --border: #2C2C34;
-        --blue: #4593FC;
-        --blue-soft: rgba(69, 147, 252, 0.16);
-        --red: #FF5C6C;
-        --red-soft: rgba(255, 92, 108, 0.16);
-        --mint: #00C8A4;
-        --mint-soft: rgba(0, 200, 164, 0.16);
-        --amber: #FBBF24;
-        --amber-soft: rgba(251, 191, 36, 0.16);
-        --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-        --nav-bg: rgba(28, 28, 32, 0.92);
-      }
+      --red-soft: #FFF0F1;
+      --nav-bg: #FFFFFF;
     }
 
     * {
@@ -66,490 +43,118 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      background: #FFFFFF;
+    }
+
     body {
       margin: 0;
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
-      background: var(--bg);
+      background: #FFFFFF;
       color: var(--text-primary);
       line-height: 1.45;
       padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
     }
 
     .app-shell {
       max-width: 920px;
       margin: 0 auto;
+      background: #FFFFFF;
     }
 
-    /* 상단 공정위 필수 대가성 고지 배너 (상품보다 위에 위치) */
+    /* 상단 공정위 필수 대가성 고지 (상품보다 위, 얇은 회색 1~2줄) */
     .disclosure-bar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--line);
+      padding: 8px 16px;
+      font-size: 11px;
+      color: var(--text-caption);
       text-align: center;
+      line-height: 1.45;
     }
 
-    .disclosure-badge {
-      background: var(--blue-soft);
-      color: var(--blue);
-      font-weight: 700;
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 6px;
-      flex-shrink: 0;
-    }
-
-    /* 헤더 */
+    /* 헤더: 깔끔한 타이포 + 우측 기준 시각 한 줄 */
     .top-header {
-      padding: 18px 20px 12px;
+      padding: 15px 16px 6px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-    }
-
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #3182F6, #1B64DA);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 17px;
-      box-shadow: 0 4px 10px rgba(49, 130, 246, 0.25);
+      gap: 8px;
+      margin-right: auto;
+      min-width: 0;
     }
 
     .brand-title {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
     }
 
-    .brand-sub {
+    .header-time {
       font-size: 12px;
-      color: var(--text-tertiary);
       font-weight: 500;
+      color: var(--text-tertiary);
+      white-space: nowrap;
     }
 
-    .header-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .icon-btn {
-      border: none;
-      background: var(--surface);
-      color: var(--text-primary);
-      height: 36px;
-      padding: 0 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      box-shadow: var(--shadow);
-      transition: transform 0.12s ease;
-    }
-
-    .icon-btn:active {
-      transform: scale(0.96);
-    }
-
-    .icon-btn.primary {
-      background: var(--blue-soft);
-      color: var(--blue);
-    }
-
-    /* 히어로 요약 카드 (토스 스타일) */
-    .hero-banner {
-      margin: 4px 16px 14px;
-      background: var(--surface);
-      border-radius: 22px;
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .hero-eyebrow {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--blue);
-      margin-bottom: 4px;
-    }
-
-    .hero-headline {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin: 0 0 4px;
-    }
-
-    .hero-desc {
-      font-size: 13px;
-      color: var(--text-secondary);
+    /* 한 줄 요약 */
+    .today-line {
       margin: 0;
-    }
-
-    .hero-stat {
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    .hero-stat-num {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--red);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-    }
-
-    .hero-stat-label {
-      font-size: 11px;
-      color: var(--text-tertiary);
-      font-weight: 600;
-    }
-
-    /* 가로 스크롤 칩 */
-    .filter-strip-wrap {
-      padding: 0 16px 12px;
-      min-width: 0;
-    }
-
-    .filter-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 2px;
-    }
-
-    .filter-strip::-webkit-scrollbar {
-      display: none;
-    }
-
-    .chip {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
-      padding: 8px 14px;
-      border-radius: 999px;
+      padding: 0 16px 10px;
       font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .chip.active {
-      background: var(--text-primary);
-      color: var(--surface);
-      border-color: var(--text-primary);
-    }
-
-    /* 정렬 바 */
-    .section-toolbar {
-      padding: 4px 20px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .section-count {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .sort-select {
-      appearance: none;
-      -webkit-appearance: none;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background-color: var(--surface);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7684' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 10px center;
-      background-size: 12px 12px;
-      padding: 6px 28px 6px 12px;
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      outline: none;
-    }
-
-    /* 상품 그리드 */
-    .deal-grid {
-      padding: 0 16px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 680px) {
-      .deal-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .deal-card {
-      background: var(--surface);
-      border-radius: 20px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      transition: transform 0.14s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .deal-card:active {
-      transform: scale(0.985);
-    }
-
-    .deal-top {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-
-    .deal-thumb {
-      width: 78px;
-      height: 78px;
-      border-radius: 16px;
-      background: var(--surface-alt);
-      display: grid;
-      place-items: center;
-      font-size: 34px;
-      flex-shrink: 0;
-      position: relative;
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    .deal-thumb-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .sheet-hero {
-      width: 100%;
-      height: 240px;
-      border-radius: 18px;
-      overflow: hidden;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      margin: 4px 0 14px;
-    }
-
-    .sheet-hero img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .rocket-tag {
-      position: absolute;
-      bottom: 3px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--blue);
-      color: #fff;
-      font-size: 9.5px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    .deal-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .badge-row {
+      color: var(--text-caption);
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 6px;
+      align-items: center;
+      gap: 4px;
     }
 
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 7px;
-    }
-
-    .badge-lowest {
-      background: var(--mint-soft);
-      color: var(--mint);
-    }
-
-    .badge-timing {
-      background: var(--blue-soft);
-      color: var(--blue);
-    }
-
-    .badge-gold {
-      background: var(--amber-soft);
-      color: var(--amber);
-    }
-
-    .deal-title {
-      font-size: 15px;
+    .today-line strong {
       font-weight: 700;
       color: var(--text-primary);
-      margin: 0 0 6px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
 
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .discount-pct {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--red);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .current-price {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text-primary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .orig-price {
-      font-size: 12.5px;
-      color: var(--text-tertiary);
-      text-decoration: line-through;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .unit-price {
-      font-size: 11.5px;
-      color: var(--text-tertiary);
-      margin-top: 2px;
-    }
-
-    /* 미니 가격 그래프 + CTA 행 */
-    .deal-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-
-    .spark-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .spark-label {
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .card-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .fav-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-tertiary);
-      font-size: 16px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-
-    .fav-btn.active {
-      color: var(--red);
-      border-color: var(--red-soft);
-      background: var(--red-soft);
-    }
-
-    .buy-btn {
-      background: var(--blue);
-      color: #fff;
-      border: none;
-      height: 34px;
-      padding: 0 13px;
-      border-radius: 10px;
-      font-size: 12.5px;
+    .today-line b {
       font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
+      color: var(--text-primary);
     }
 
-    /* 검색 화면 */
-    .search-box-wrap {
-      padding: 6px 16px 14px;
+    .today-line .sep {
+      color: #D1D6DB;
+    }
+
+    /* 검색창 */
+    .hotdeal-search-wrap {
+      padding: 0 16px 10px;
     }
 
     .search-input-box {
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 12px 16px;
-      box-shadow: var(--shadow);
+      gap: 8px;
+      background: var(--line);
+      border-radius: 14px;
+      padding: 0 14px;
+      height: 46px;
       border: 1.5px solid transparent;
     }
 
     .search-input-box:focus-within {
+      background: #FFFFFF;
       border-color: var(--blue);
+    }
+
+    .search-icon {
+      display: inline-flex;
+      color: var(--text-tertiary);
+      flex-shrink: 0;
     }
 
     .search-input {
@@ -562,63 +167,501 @@
       font-family: inherit;
     }
 
-    .kw-section {
-      padding: 4px 16px 16px;
+    .search-input::placeholder {
+      color: var(--text-tertiary);
     }
 
-    .kw-title {
-      font-size: 13px;
-      font-weight: 700;
+    .search-clear-btn {
+      border: 0;
+      background: var(--border);
       color: var(--text-secondary);
-      margin-bottom: 10px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
-    .kw-list {
+    .search-clear-btn.show {
+      display: inline-flex;
+    }
+
+    /* 오늘의 특가 Top3 (미니 카드 3열) */
+    .top3-section {
+      padding: 0 16px 14px;
+      min-width: 0;
+    }
+
+    .top3-head {
       display: flex;
-      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px 8px;
+    }
+
+    .top3-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .top3-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      white-space: nowrap;
+    }
+
+    .top3-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
 
-    /* 혜택/알림 탭 */
-    .settings-card {
-      margin: 0 16px 12px;
+    .top3-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 8px 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .top3-card:active {
+      opacity: 0.72;
+    }
+
+    .top3-thumb {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 180px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .top3-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
+      display: block;
+    }
+
+    .top3-rank {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 6px;
+      background: #FFFFFF;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .top3-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .top3-name {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text-primary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .top3-price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 1px 4px;
+    }
+
+    .top3-disc {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--red);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .top3-price {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .top3-unit {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 680px) {
+      .top3-list { gap: 12px; }
+      .top3-card { padding: 12px 12px 14px; border-radius: 16px; gap: 10px; }
+      .top3-thumb { border-radius: 12px; }
+      .top3-thumb img { padding: 6px; }
+      .top3-name { font-size: 14px; }
+      .top3-disc { font-size: 17px; }
+      .top3-price { font-size: 17.5px; }
+      .top3-unit { font-size: 12px; }
+      .top3-title { font-size: 18px; }
+      .top3-sub { font-size: 12.5px; }
+    }
+
+    /* 카테고리 미니멀 칩 */
+    .cat-menu-wrap {
+      padding: 0 16px 10px;
+    }
+
+    .cat-menu-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: none;
+      background: var(--line);
+      color: var(--text-secondary);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chip.active {
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .chip-cnt {
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.7;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 정렬 바 */
+    .section-toolbar {
+      padding: 2px 16px 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-count {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-caption);
+    }
+
+    .sort-select {
+      appearance: none;
+      -webkit-appearance: none;
+      border: none;
+      border-radius: 10px;
+      background-color: var(--line);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234E5968' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+      background-size: 12px 12px;
+      padding: 7px 26px 7px 10px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* 상품 리스트 (토스 쇼핑 리스트형: 썸네일 + 상품명 2줄 + 할인율/가격 + 단가) */
+    .deal-grid {
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    @media (min-width: 680px) {
+      .deal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 24px;
+      }
+    }
+
+    .deal-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
       background: var(--surface);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: var(--shadow);
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .deal-card:active {
+      opacity: 0.72;
+    }
+
+    .deal-thumb {
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+    }
+
+    .deal-thumb-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .deal-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .deal-title {
+      margin: 0 0 5px;
+      padding-right: 28px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--text-primary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .discount-pct {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--red);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .current-price {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .orig-price {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      text-decoration: line-through;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .deal-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 5px;
+      min-height: 22px;
+    }
+
+    .unit-price {
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .buy-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 10px 0 10px 10px;
+      margin: -10px 0;
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 2px;
+      right: -8px;
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      color: #B0B8C1;
+      font-size: 17px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 0;
+    }
+
+    .fav-btn.active {
+      color: var(--red);
+    }
+
+    .badge-hit {
+      display: inline-block;
+      margin-bottom: 4px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* 특가 종료 상태: article에 is-ended 클래스만 붙이면 취소선·'특가 종료' 표시 */
+    .deal-card.is-ended .deal-info::before {
+      content: "특가 종료";
+      display: inline-block;
+      margin-bottom: 4px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--line);
+      color: var(--text-caption);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .deal-card.is-ended .deal-thumb-img {
+      filter: grayscale(1);
+      opacity: 0.4;
+    }
+
+    .deal-card.is-ended .discount-pct,
+    .deal-card.is-ended .orig-price {
+      display: none;
+    }
+
+    .deal-card.is-ended .current-price {
+      color: var(--text-tertiary);
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+
+    .deal-card.is-ended .buy-btn {
+      color: var(--text-tertiary);
+    }
+
+    /* 검색 키워드 등 보조 */
+    .kw-section { padding: 4px 16px 16px; }
+    .kw-title { font-size: 13px; font-weight: 700; color: var(--text-secondary); margin-bottom: 10px; }
+    .kw-list { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* 알림·설정 탭 */
+    .settings-card {
+      margin: 8px 16px 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 2px 16px;
     }
 
     .setting-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
     }
 
     .setting-row:last-child {
       border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .setting-row:first-child {
-      padding-top: 0;
     }
 
     .setting-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
     }
 
     .setting-desc {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-tertiary);
       margin-top: 2px;
     }
 
     .toggle {
-      width: 48px;
-      height: 28px;
+      width: 46px;
+      height: 26px;
       border-radius: 999px;
       background: var(--border);
       position: relative;
@@ -637,12 +680,11 @@
       position: absolute;
       top: 3px;
       left: 3px;
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: #fff;
       transition: transform 0.2s;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
     }
 
     .toggle.on::after {
@@ -658,10 +700,8 @@
       width: 100%;
       box-sizing: border-box;
       background: var(--nav-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      padding: 6px 12px calc(8px + env(safe-area-inset-bottom));
       z-index: 40;
       transform: translateZ(0);
       -webkit-transform: translateZ(0);
@@ -688,6 +728,7 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
+      font-family: inherit;
       font-size: 11px;
       font-weight: 600;
       white-space: nowrap;
@@ -697,20 +738,29 @@
     }
 
     .nav-btn.active {
-      color: var(--text-primary);
+      color: var(--blue);
       font-weight: 700;
     }
 
     .nav-icon {
-      font-size: 20px;
-      line-height: 1;
+      display: inline-flex;
+      width: 24px;
+      height: 24px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-icon svg {
+      width: 22px;
+      height: 22px;
+      display: block;
     }
 
     /* 상세 바텀시트 모달 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(25, 31, 40, 0.5);
       z-index: 100;
       display: none;
       align-items: flex-end;
@@ -726,7 +776,7 @@
       width: 100%;
       max-width: 560px;
       border-radius: 24px 24px 0 0;
-      padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+      padding: 12px 20px calc(24px + env(safe-area-inset-bottom));
       max-height: 88vh;
       overflow-y: auto;
       animation: slideUp 0.2s ease-out;
@@ -737,7 +787,7 @@
         align-items: center;
       }
       .modal-sheet {
-        border-radius: 24px;
+        border-radius: 20px;
         margin: 16px;
       }
     }
@@ -755,11 +805,80 @@
       margin: 0 auto 14px;
     }
 
+    .sheet-hero {
+      width: 100%;
+      height: 220px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface-alt);
+      margin: 2px 0 14px;
+    }
+
+    .sheet-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .detail-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .badge-lowest { color: var(--blue); }
+    .badge-timing { color: var(--text-secondary); }
+    .badge-gray { color: var(--text-tertiary); }
+    .badge-ended {
+      color: var(--text-caption);
+      background: var(--line);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .detail-title {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+    }
+
+    .detail-price {
+      margin-bottom: 4px;
+    }
+
+    .detail-price .discount-pct,
+    .detail-price .current-price {
+      font-size: 22px;
+    }
+
+    .detail-note {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
     .chart-box {
       background: var(--surface-alt);
-      border-radius: 18px;
+      border-radius: 14px;
       padding: 14px;
       margin: 14px 0;
+    }
+
+    .chart-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
     }
 
     .chart-stats {
@@ -771,10 +890,9 @@
     }
 
     .stat-pill {
-      background: var(--surface);
+      background: #FFFFFF;
       padding: 10px 6px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      border-radius: 10px;
     }
 
     .stat-pill-label {
@@ -789,6 +907,17 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .stat-pill-val.low {
+      color: var(--blue);
+    }
+
+    .detail-foot {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      text-align: center;
+      line-height: 1.5;
+    }
+
     .full-cta {
       display: flex;
       align-items: center;
@@ -798,7 +927,7 @@
       background: var(--blue);
       color: #fff;
       border: none;
-      border-radius: 16px;
+      border-radius: 14px;
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
@@ -806,22 +935,12 @@
       margin-top: 14px;
     }
 
-    .form-field {
-      margin-bottom: 12px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      margin-bottom: 5px;
-    }
-
+    .form-field { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px; }
     .form-input {
       width: 100%;
       padding: 11px 13px;
-      border-radius: 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text-primary);
@@ -834,118 +953,31 @@
       padding: 48px 20px;
       color: var(--text-tertiary);
       font-size: 14px;
+      grid-column: 1 / -1;
     }
 
     .hidden {
       display: none !important;
     }
 
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      padding: 4px 16px 14px;
-    }
-    .cat-tile {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 14px;
-      background: var(--surface);
-      border: 1.5px solid var(--line);
-      border-radius: var(--radius-md);
-      cursor: pointer;
-      text-align: left;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .cat-tile.active {
-      border-color: var(--blue);
-      background: var(--blue-soft);
-    }
-    .cat-tile-icon {
-      font-size: 22px;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-    .cat-tile-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.25;
-    }
-    .cat-tile-meta {
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .hotdeal-search-wrap {
-      padding: 8px 16px 4px;
-    }
-    .search-clear-btn {
-      border: 0;
-      background: var(--bg);
-      color: var(--text-secondary);
-      width: 24px;
-      height: 24px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .search-clear-btn.show {
-      display: inline-flex;
-    }
-    .cat-menu-wrap {
-      padding: 4px 16px 8px;
-    }
-    .cat-menu-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-    .cat-menu-grid .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 7px 11px;
-      font-size: 12.5px;
-    }
-    .chip-cnt {
-      font-size: 11px;
-      opacity: 0.72;
-      font-variant-numeric: tabular-nums;
-    }
-
     /* 직접 추가 상품 + 가격 트래킹 UI */
     .add-custom-btn {
       border: none;
-      border-radius: 999px;
-      background: #3182F6;
-      color: #FFFFFF;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: var(--blue);
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
-      padding: 8px 14px;
+      padding: 9px 12px;
       cursor: pointer;
       white-space: nowrap;
     }
-    .badge-custom {
-      background: rgba(49, 130, 246, 0.12);
-      color: #3182F6;
-    }
-    .badge-target-hit {
-      background: rgba(0, 180, 147, 0.14);
-      color: #009B7F;
-    }
+
     .custom-form-group {
       margin-bottom: 12px;
     }
+
     .custom-label {
       display: block;
       font-size: 12.5px;
@@ -953,26 +985,30 @@
       color: var(--text-secondary);
       margin-bottom: 6px;
     }
+
     .custom-input {
       width: 100%;
       box-sizing: border-box;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--bg);
+      border-radius: 10px;
+      background: var(--surface-alt);
       color: var(--text-primary);
       font-family: inherit;
       font-size: 14px;
       padding: 11px 12px;
       outline: none;
     }
+
     .custom-input:focus {
-      border-color: #3182F6;
+      border-color: var(--blue);
+      background: #FFFFFF;
     }
+
     .custom-submit-btn {
       width: 100%;
       border: none;
       border-radius: 14px;
-      background: #3182F6;
+      background: var(--blue);
       color: #FFFFFF;
       font-family: inherit;
       font-size: 15px;
@@ -981,22 +1017,24 @@
       cursor: pointer;
       margin-top: 4px;
     }
+
     .custom-track-box {
       margin-top: 12px;
       padding: 12px;
-      border-radius: 14px;
-      background: var(--bg);
-      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-alt);
     }
+
     .custom-track-row {
       display: flex;
       gap: 8px;
       margin-top: 8px;
     }
+
     .custom-track-btn {
       border: none;
-      border-radius: 12px;
-      background: #3182F6;
+      border-radius: 10px;
+      background: var(--blue);
       color: #FFFFFF;
       font-family: inherit;
       font-size: 13px;
@@ -1005,11 +1043,12 @@
       cursor: pointer;
       white-space: nowrap;
     }
+
     .custom-delete-btn {
       width: 100%;
       margin-top: 10px;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       background: transparent;
       color: var(--text-tertiary);
       font-family: inherit;
@@ -1017,175 +1056,6 @@
       font-weight: 600;
       padding: 10px;
       cursor: pointer;
-    }
-
-    /* 🔥 오늘의 특가 Top3 + 쿠팡 바로가기 */
-    .top3-section {
-      padding: 0 16px 14px;
-      min-width: 0;
-    }
-    .top3-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 0 4px 8px;
-    }
-    .top3-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-    .top3-sub {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      white-space: nowrap;
-    }
-    .top3-list {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .top3-card {
-      background: var(--surface);
-      border-radius: 18px;
-      padding: 8px 8px 9px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      min-width: 0;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.12s ease;
-    }
-    .top3-card:active {
-      transform: scale(0.98);
-    }
-    .top3-thumb {
-      position: relative;
-      display: block;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      max-height: 200px;
-      border-radius: 12px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-    .top3-thumb img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 4px;
-      display: block;
-    }
-    .top3-rank {
-      position: absolute;
-      top: 5px;
-      left: 5px;
-      min-width: 20px;
-      height: 20px;
-      padding: 0 5px;
-      border-radius: 999px;
-      background: #1B64DA;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    }
-    .top3-rank.rank1 {
-      background: #C9313E;
-    }
-    .top3-info {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-      flex: 1;
-    }
-    .top3-name {
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--text-primary);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      min-height: 2.6em;
-      word-break: keep-all;
-      overflow-wrap: anywhere;
-    }
-    .top3-price-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 1px 5px;
-    }
-    .top3-disc {
-      font-size: 14px;
-      font-weight: 800;
-      color: #D62B3A;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-    }
-    @media (prefers-color-scheme: dark) {
-      .top3-disc {
-        color: var(--red);
-      }
-    }
-    .top3-price {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--text-primary);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-    }
-    .top3-unit {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .top3-cta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      min-height: 44px;
-      border-radius: 11px;
-      background: #1B64DA;
-      color: #FFFFFF;
-      font-size: clamp(10.5px, 3.1vw, 11.5px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-      margin-top: auto;
-    }
-    @media (min-width: 680px) {
-      .top3-list { gap: 12px; }
-      .top3-card { padding: 12px 12px 13px; border-radius: 20px; gap: 10px; }
-      .top3-thumb { border-radius: 14px; }
-      .top3-thumb img { padding: 6px; }
-      .top3-name { font-size: 14px; }
-      .top3-disc { font-size: 17px; }
-      .top3-price { font-size: 17.5px; }
-      .top3-unit { font-size: 12px; }
-      .top3-cta { font-size: 13.5px; min-height: 46px; border-radius: 13px; }
-      .top3-title { font-size: 18px; }
-      .top3-sub { font-size: 12.5px; }
     }
     /* ===== 웹 배포용 보완 (build_web.py가 추가) ===== */
     /* 데스크톱 넓은 화면: 3열 그리드 */
@@ -1196,6 +1066,8 @@
       .deal-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
+      .top-header,
+      .today-line,
       .hotdeal-search-wrap,
       .cat-menu-wrap,
       .top3-section,
@@ -1222,13 +1094,13 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 10px 16px;
+      padding: 8px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(49, 130, 246, 0.35);
-      background: rgba(49, 130, 246, 0.12);
+      border: none;
+      background: var(--blue-soft);
       color: #3182F6;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -1244,11 +1116,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 16px;
-      border-radius: 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
     }
     .install-banner-left {
       display: flex;
@@ -1257,21 +1128,21 @@
       min-width: 0;
     }
     .install-banner-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       flex-shrink: 0;
       object-fit: cover;
     }
     .install-banner-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--text-primary);
       line-height: 1.3;
     }
     .install-banner-sub {
       font-size: 11.5px;
-      color: var(--text-secondary);
+      color: var(--text-tertiary);
       margin-top: 2px;
     }
     .install-banner-actions {
@@ -1282,13 +1153,13 @@
     }
     .install-cta-btn {
       border: none;
-      border-radius: 12px;
+      border-radius: 10px;
       background: #3182F6;
       color: #FFFFFF;
       font-family: inherit;
-      font-size: 14.5px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 11px 18px;
+      padding: 9px 14px;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -1345,8 +1216,8 @@
       align-items: center;
       gap: 12px;
       padding: 12px;
-      border-radius: 14px;
-      background: var(--bg);
+      border-radius: 12px;
+      background: var(--surface-alt);
       font-size: 13.5px;
       font-weight: 600;
       color: var(--text-primary);
@@ -1382,49 +1253,32 @@
 <body>
   <div class="app-shell">
     <!-- 공정위·쿠팡 파트너스 필수 고지 (상품보다 상단 배치) -->
-    <div class="disclosure-bar">
-      <span class="disclosure-badge">안내</span>
-      <span>이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
-    </div>
+    <div class="disclosure-bar">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
 
     <header class="top-header">
       <div class="brand">
-        <div class="brand-icon">역</div>
-        <div>
-          <div class="brand-title">역대가픽</div>
-          <div class="brand-sub">실시간 가격 추적 · 최저가 핫딜</div>
-        </div>
+        <div class="brand-title">역대가픽</div>
       </div>
-
-      <button type="button" id="headerInstallBtn" class="install-pill-btn">📲 앱 설치</button>
+      <span class="header-time" id="updatedAt">12.28 19:05 기준</span>
+      <button type="button" id="headerInstallBtn" class="install-pill-btn">앱 설치</button>
     </header>
 
     <!-- 탭 1: 핫딜 -->
     <main id="tab-hotdeal">
+      <p class="today-line"><strong id="todayCount">오늘의 특가 27건</strong><span class="sep">·</span><span>역대최저가 <b id="lowestCount">22건</b></span><span class="sep">·</span><span>쿠팡 실시간 변동 가능</span></p>
+
       <div class="hotdeal-search-wrap">
         <div class="search-input-box">
-          <span>🔍</span>
+          <span class="search-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg></span>
           <input type="text" id="hotdealSearchInput" class="search-input" placeholder="상품명이나 카테고리를 검색해 보세요" />
           <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="검색어 지우기">✕</button>
         </div>
       </div>
 
-      <section class="hero-banner">
-        <div>
-          <div class="hero-eyebrow">지금이 구매 타이밍 · 업데이트 12.28 19:05</div>
-          <h1 class="hero-headline">오늘 가장 인기 있는 특가부터</h1>
-          <p class="hero-desc">식품·생필품·생활·가전 27개, 최대 88% 할인</p>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num" id="lowestCount">22건</div>
-          <div class="hero-stat-label">역대최저가</div>
-        </div>
-      </section>
-
-      <!-- 🔥 오늘의 특가 Top3 + 쿠팡 바로가기 (카드를 탭하면 바로 쿠팡으로 이동) -->
+      <!-- 오늘의 특가 Top3 (탭하면 바로 쿠팡으로 이동, 정적 <a> 링크) -->
       <section class="top3-section" id="top3Section" aria-label="오늘의 특가 Top3">
         <div class="top3-head">
-          <h2 class="top3-title">🔥 오늘의 특가 Top3</h2>
+          <h2 class="top3-title">오늘의 특가 Top3</h2>
           <span class="top3-sub">탭하면 쿠팡으로 바로 이동</span>
         </div>
         <div class="top3-list">
@@ -1441,7 +1295,6 @@
               </span>
               <span class="top3-unit">100매당 800원</span>
             </span>
-            <span class="top3-cta">쿠팡 바로가기 →</span>
           </a>
           <a class="top3-card" href="https://link.coupang.com/a/jFWfJB4n92" aria-label="2위 산 퍼포먼스 크레아틴 300g 2개, 73% 할인 21,920원, 쿠팡 바로가기" target="_blank" rel="noopener noreferrer">
             <span class="top3-thumb">
@@ -1456,7 +1309,6 @@
               </span>
               <span class="top3-unit">100g당 3,653원</span>
             </span>
-            <span class="top3-cta">쿠팡 바로가기 →</span>
           </a>
           <a class="top3-card" href="https://link.coupang.com/a/jplav4JvbM" aria-label="3위 제이엠솔루션 마스크팩 40매, 79% 할인 16,900원, 쿠팡 바로가기" target="_blank" rel="noopener noreferrer">
             <span class="top3-thumb">
@@ -1471,7 +1323,6 @@
               </span>
               <span class="top3-unit">1매당 423원</span>
             </span>
-            <span class="top3-cta">쿠팡 바로가기 →</span>
           </a>
         </div>
       </section>
@@ -1495,12 +1346,12 @@
       <div class="cat-menu-wrap">
         <div class="cat-menu-grid" id="categoryChips">
           <button class="chip active" data-cat="전체">전체 <span class="chip-cnt" data-cnt="전체"></span></button>
-          <button class="chip" data-cat="역대최저가">🔥 역대최저가 <span class="chip-cnt" data-cnt="역대최저가"></span></button>
-          <button class="chip" data-cat="골드박스">⚡ 골드박스 <span class="chip-cnt" data-cnt="골드박스"></span></button>
-          <button class="chip" data-cat="생필품">🧻 생필품 <span class="chip-cnt" data-cnt="생필품"></span></button>
-          <button class="chip" data-cat="식품">🥤 식품 <span class="chip-cnt" data-cnt="식품"></span></button>
-          <button class="chip" data-cat="가전·디지털">🎧 가전·디지털 <span class="chip-cnt" data-cnt="가전·디지털"></span></button>
-          <button class="chip" data-cat="생활·뷰티">🏠 생활·뷰티 <span class="chip-cnt" data-cnt="생활·뷰티"></span></button>
+          <button class="chip" data-cat="역대최저가">역대최저가 <span class="chip-cnt" data-cnt="역대최저가"></span></button>
+          <button class="chip" data-cat="골드박스">골드박스 <span class="chip-cnt" data-cnt="골드박스"></span></button>
+          <button class="chip" data-cat="생필품">생필품 <span class="chip-cnt" data-cnt="생필품"></span></button>
+          <button class="chip" data-cat="식품">식품 <span class="chip-cnt" data-cnt="식품"></span></button>
+          <button class="chip" data-cat="가전·디지털">가전·디지털 <span class="chip-cnt" data-cnt="가전·디지털"></span></button>
+          <button class="chip" data-cat="생활·뷰티">생활·뷰티 <span class="chip-cnt" data-cnt="생활·뷰티"></span></button>
         </div>
       </div>
 
@@ -1513,837 +1364,494 @@
         </select>
       </div>
 
+      <!-- 정기 모니터링 안내: 특가 종료 상품은 <article class="deal-card is-ended" ...>로 클래스만 바꾸면 취소선·'특가 종료'가 표시됨.
+           각 카드의 값(할인율·판매가·정가·단가·단축링크·이미지)은 INITIAL_DEALS와 일치시킨다. -->
       <section class="deal-grid" id="dealGrid">
         <article class="deal-card" data-id="p1">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_1.jpg" alt="제이엠솔루션 액티브 솔루션 골든캐비어10p + 버드네스트10p + 핑크스네일10p + 젤리피쉬10p 마스크 팩 세트, 40개입, 1개" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_1.jpg" alt="제이엠솔루션 액티브 솔루션 골든캐비어10p + 버드네스트10p + 핑크스네일10p + 젤리피쉬10p 마스크 팩 세트, 40개입, 1개" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">제이엠솔루션 액티브 솔루션 골든캐비어10p + 버드네스트10p + 핑크스네일10p + 젤리피쉬10p 마스크 팩 세트, 40개입, 1개</h2>
+            <div class="price-row">
+              <span class="discount-pct">79%</span>
+              <span class="current-price">16,900원</span>
+              <span class="orig-price">80,000원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">제이엠솔루션 액티브 솔루션 골든캐비어10p + 버드네스트10p + 핑크스네일10p + 젤리피쉬10p 마스크 팩 세트, 40개입, 1개</h2>
-              <div class="price-row">
-                <span class="discount-pct">79%</span>
-                <span class="current-price">16,900원</span>
-                <span class="orig-price">80,000원</span>
-              </div>
-              <div class="unit-price">1매당 423원</div>
+            <div class="deal-meta">
+              <span class="unit-price">1매당 423원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jplav4JvbM" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,4.9 16.7,4.3 23.5,6.6 30.3,5.4 37.2,8.2 44.0,6.8 50.8,9.2 57.7,7.8 64.5,10.6 71.3,11.3 78.2,13.5 85.0,19.0" /><circle cx="85.0" cy="19.0" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jplav4JvbM" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p2">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_2.jpg" alt="[재판매1위] 최상품선별 해남 꿀고구마 무농약인증, 1박스, 2kg (비세척)" loading="lazy" />
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_2.jpg" alt="[재판매1위] 최상품선별 해남 꿀고구마 무농약인증, 1박스, 2kg (비세척)" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">[재판매1위] 최상품선별 해남 꿀고구마 무농약인증, 1박스, 2kg (비세척)</h2>
+            <div class="price-row">
+              <span class="discount-pct">70%</span>
+              <span class="current-price">8,320원</span>
+              <span class="orig-price">28,000원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-              </div>
-              <h2 class="deal-title">[재판매1위] 최상품선별 해남 꿀고구마 무농약인증, 1박스, 2kg (비세척)</h2>
-              <div class="price-row">
-                <span class="discount-pct">70%</span>
-                <span class="current-price">8,320원</span>
-                <span class="orig-price">28,000원</span>
-              </div>
-              <div class="unit-price">100g당 416원</div>
+            <div class="deal-meta">
+              <span class="unit-price">100g당 416원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jplb6kAZXg" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,5.0 16.7,4.5 23.5,6.7 30.3,5.4 37.2,7.4 44.0,6.3 50.8,8.7 57.7,7.5 64.5,9.5 71.3,10.4 78.2,12.2 85.0,17.3" /><circle cx="85.0" cy="17.3" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jplb6kAZXg" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p3">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_3.jpg" alt="충성 포켓용 핫팩 대형 160g, 30개" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_3.jpg" alt="충성 포켓용 핫팩 대형 160g, 30개" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">충성 포켓용 핫팩 대형 160g, 30개</h2>
+            <div class="price-row">
+              <span class="discount-pct">55%</span>
+              <span class="current-price">13,200원</span>
+              <span class="orig-price">29,620원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">충성 포켓용 핫팩 대형 160g, 30개</h2>
-              <div class="price-row">
-                <span class="discount-pct">55%</span>
-                <span class="current-price">13,200원</span>
-                <span class="orig-price">29,620원</span>
-              </div>
-              <div class="unit-price">1개당 440원</div>
+            <div class="deal-meta">
+              <span class="unit-price">1개당 440원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jKUxWOLIAu" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,4.9 16.7,4.5 23.5,6.2 30.3,5.8 37.2,7.1 44.0,6.6 50.8,8.5 57.7,7.9 64.5,9.6 71.3,10.8 78.2,12.1 85.0,15.6" /><circle cx="85.0" cy="15.6" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jKUxWOLIAu" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p4">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_4.jpg" alt="샤오미 Xiaomi 레드미 스마트워치 6, 실버 그레이, 52.58mm, GPS + 블루투스" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_4.jpg" alt="샤오미 Xiaomi 레드미 스마트워치 6, 실버 그레이, 52.58mm, GPS + 블루투스" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">샤오미 Xiaomi 레드미 스마트워치 6, 실버 그레이, 52.58mm, GPS + 블루투스</h2>
+            <div class="price-row">
+              <span class="discount-pct">58%</span>
+              <span class="current-price">111,800원</span>
+              <span class="orig-price">269,000원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">샤오미 Xiaomi 레드미 스마트워치 6, 실버 그레이, 52.58mm, GPS + 블루투스</h2>
-              <div class="price-row">
-                <span class="discount-pct">58%</span>
-                <span class="current-price">111,800원</span>
-                <span class="orig-price">269,000원</span>
-              </div>
-              <div class="unit-price">52.58mm · GPS+BT</div>
+            <div class="deal-meta">
+              <span class="unit-price">52.58mm · GPS+BT</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jKUEqvxpcW" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,4.8 16.7,4.3 23.5,6.0 30.3,5.6 37.2,7.3 44.0,6.8 50.8,8.7 57.7,8.0 64.5,9.9 71.3,11.0 78.2,12.5 85.0,16.1" /><circle cx="85.0" cy="16.1" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jKUEqvxpcW" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p5">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_5.jpg" alt="피지 모락셀라 빨래쉰내 냄새제거 실내건조 세탁세제 코튼향 리필, 2.3L, 1개" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_5.jpg" alt="피지 모락셀라 빨래쉰내 냄새제거 실내건조 세탁세제 코튼향 리필, 2.3L, 1개" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">피지 모락셀라 빨래쉰내 냄새제거 실내건조 세탁세제 코튼향 리필, 2.3L, 1개</h2>
+            <div class="price-row">
+              <span class="discount-pct">58%</span>
+              <span class="current-price">12,850원</span>
+              <span class="orig-price">30,900원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">피지 모락셀라 빨래쉰내 냄새제거 실내건조 세탁세제 코튼향 리필, 2.3L, 1개</h2>
-              <div class="price-row">
-                <span class="discount-pct">58%</span>
-                <span class="current-price">12,850원</span>
-                <span class="orig-price">30,900원</span>
-              </div>
-              <div class="unit-price">100ml당 559원</div>
+            <div class="deal-meta">
+              <span class="unit-price">100ml당 559원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jMzrAzHA4a" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,4.9 16.7,4.3 23.5,6.6 30.3,5.7 37.2,8.2 44.0,6.9 50.8,8.8 57.7,7.7 64.5,9.9 71.3,10.9 78.2,12.7 85.0,16.3" /><circle cx="85.0" cy="16.3" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jMzrAzHA4a" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p6">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_6.jpg" alt="스웨이 식기세척기 액체 캡슐 세제 레몬향 55입, 440g, 1개" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_6.jpg" alt="스웨이 식기세척기 액체 캡슐 세제 레몬향 55입, 440g, 1개" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">스웨이 식기세척기 액체 캡슐 세제 레몬향 55입, 440g, 1개</h2>
+            <div class="price-row">
+              <span class="discount-pct">68%</span>
+              <span class="current-price">9,900원</span>
+              <span class="orig-price">31,400원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">스웨이 식기세척기 액체 캡슐 세제 레몬향 55입, 440g, 1개</h2>
-              <div class="price-row">
-                <span class="discount-pct">68%</span>
-                <span class="current-price">9,900원</span>
-                <span class="orig-price">31,400원</span>
-              </div>
-              <div class="unit-price">1개입당 180원</div>
+            <div class="deal-meta">
+              <span class="unit-price">1개입당 180원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jMzlkm3As0" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,4.9 16.7,4.4 23.5,6.2 30.3,5.3 37.2,7.2 44.0,6.3 50.8,8.1 57.7,7.2 64.5,9.1 71.3,10.0 78.2,11.4 85.0,14.8" /><circle cx="85.0" cy="14.8" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jMzlkm3As0" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p7">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_7.jpg" alt="스너글 고농축 섬유유연제 블루 스파클 플러스 리필, 2.6L, 1개" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_7.jpg" alt="스너글 고농축 섬유유연제 블루 스파클 플러스 리필, 2.6L, 1개" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">스너글 고농축 섬유유연제 블루 스파클 플러스 리필, 2.6L, 1개</h2>
+            <div class="price-row">
+              <span class="discount-pct">64%</span>
+              <span class="current-price">9,200원</span>
+              <span class="orig-price">25,900원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">스너글 고농축 섬유유연제 블루 스파클 플러스 리필, 2.6L, 1개</h2>
-              <div class="price-row">
-                <span class="discount-pct">64%</span>
-                <span class="current-price">9,200원</span>
-                <span class="orig-price">25,900원</span>
-              </div>
-              <div class="unit-price">100ml당 354원</div>
+            <div class="deal-meta">
+              <span class="unit-price">100ml당 354원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jNkpHs7J8e" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,5.1 16.7,4.7 23.5,6.8 30.3,6.0 37.2,8.4 44.0,7.5 50.8,9.8 57.7,9.0 64.5,11.1 71.3,12.2 78.2,13.6 85.0,16.5" /><circle cx="85.0" cy="16.5" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jNkpHs7J8e" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p8">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_8.jpg" alt="퍼실 딥클린 초미세세탁 파워젤 드럼용 액체세제 리필, 1개, 1.8L" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_8.jpg" alt="퍼실 딥클린 초미세세탁 파워젤 드럼용 액체세제 리필, 1개, 1.8L" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">퍼실 딥클린 초미세세탁 파워젤 드럼용 액체세제 리필, 1개, 1.8L</h2>
+            <div class="price-row">
+              <span class="discount-pct">68%</span>
+              <span class="current-price">6,740원</span>
+              <span class="orig-price">21,200원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">퍼실 딥클린 초미세세탁 파워젤 드럼용 액체세제 리필, 1개, 1.8L</h2>
-              <div class="price-row">
-                <span class="discount-pct">68%</span>
-                <span class="current-price">6,740원</span>
-                <span class="orig-price">21,200원</span>
-              </div>
-              <div class="unit-price">100ml당 374원</div>
+            <div class="deal-meta">
+              <span class="unit-price">100ml당 374원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jQek0dcdlQ" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,5.1 16.7,6.2 23.5,7.3 30.3,8.4 37.2,9.5 44.0,10.6 50.8,11.7 57.7,12.8 64.5,13.9 71.3,15.0 78.2,16.1 85.0,17.2" /><circle cx="85.0" cy="17.2" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jQek0dcdlQ" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p9">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_9.jpg" alt="비플레인 녹두 약산성 클렌징폼 120ml + 80ml 기획세트, 200ml, 1세트" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_9.jpg" alt="비플레인 녹두 약산성 클렌징폼 120ml + 80ml 기획세트, 200ml, 1세트" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">비플레인 녹두 약산성 클렌징폼 120ml + 80ml 기획세트, 200ml, 1세트</h2>
+            <div class="price-row">
+              <span class="discount-pct">57%</span>
+              <span class="current-price">14,860원</span>
+              <span class="orig-price">35,000원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">비플레인 녹두 약산성 클렌징폼 120ml + 80ml 기획세트, 200ml, 1세트</h2>
-              <div class="price-row">
-                <span class="discount-pct">57%</span>
-                <span class="current-price">14,860원</span>
-                <span class="orig-price">35,000원</span>
-              </div>
-              <div class="unit-price">100ml당 7,430원</div>
+            <div class="deal-meta">
+              <span class="unit-price">100ml당 7,430원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jOd95bQiku" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,4.9 16.7,5.2 23.5,6.8 30.3,7.1 37.2,8.4 44.0,9.5 50.8,10.2 57.7,11.8 64.5,13.1 71.3,15.6 78.2,18.2 85.0,22.0" /><circle cx="85.0" cy="22.0" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jOd95bQiku" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p10">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_10.jpg" alt="Bebeen 120 유아물티슈 캡형, 50g, 120매, 10개" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_10.jpg" alt="Bebeen 120 유아물티슈 캡형, 50g, 120매, 10개" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">Bebeen 120 유아물티슈 캡형, 50g, 120매, 10개</h2>
+            <div class="price-row">
+              <span class="discount-pct">62%</span>
+              <span class="current-price">9,600원</span>
+              <span class="orig-price">25,900원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">Bebeen 120 유아물티슈 캡형, 50g, 120매, 10개</h2>
-              <div class="price-row">
-                <span class="discount-pct">62%</span>
-                <span class="current-price">9,600원</span>
-                <span class="orig-price">25,900원</span>
-              </div>
-              <div class="unit-price">100매당 800원</div>
+            <div class="deal-meta">
+              <span class="unit-price">100매당 800원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jFVQKcrS2K" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,5.1 16.7,6.2 23.5,7.4 30.3,8.6 37.2,9.8 44.0,11.1 50.8,12.2 57.7,13.4 64.5,14.6 71.3,15.5 78.2,16.1 85.0,16.8" /><circle cx="85.0" cy="16.8" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jFVQKcrS2K" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p11">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_11.jpg" alt="피죤 건조기용 오리지널 드라이시트 섬유유연제 옐로미모사 본품, 120개입, 1개" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_11.jpg" alt="피죤 건조기용 오리지널 드라이시트 섬유유연제 옐로미모사 본품, 120개입, 1개" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">피죤 건조기용 오리지널 드라이시트 섬유유연제 옐로미모사 본품, 120개입, 1개</h2>
+            <div class="price-row">
+              <span class="discount-pct">62%</span>
+              <span class="current-price">7,900원</span>
+              <span class="orig-price">21,000원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">피죤 건조기용 오리지널 드라이시트 섬유유연제 옐로미모사 본품, 120개입, 1개</h2>
-              <div class="price-row">
-                <span class="discount-pct">62%</span>
-                <span class="current-price">7,900원</span>
-                <span class="orig-price">21,000원</span>
-              </div>
-              <div class="unit-price">1매당 66원</div>
+            <div class="deal-meta">
+              <span class="unit-price">1매당 66원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jQD7G1UVzw" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,4.9 16.7,5.4 23.5,6.8 30.3,7.3 37.2,8.5 44.0,9.8 50.8,10.9 57.7,12.2 64.5,14.1 71.3,16.5 78.2,18.9 85.0,22.0" /><circle cx="85.0" cy="22.0" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jQD7G1UVzw" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p12">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_12.jpg" alt="가그린 제로 구강청결제, 1.2L, 2개" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_12.jpg" alt="가그린 제로 구강청결제, 1.2L, 2개" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">가그린 제로 구강청결제, 1.2L, 2개</h2>
+            <div class="price-row">
+              <span class="discount-pct">59%</span>
+              <span class="current-price">9,720원</span>
+              <span class="orig-price">23,800원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">가그린 제로 구강청결제, 1.2L, 2개</h2>
-              <div class="price-row">
-                <span class="discount-pct">59%</span>
-                <span class="current-price">9,720원</span>
-                <span class="orig-price">23,800원</span>
-              </div>
-              <div class="unit-price">100ml당 405원</div>
+            <div class="deal-meta">
+              <span class="unit-price">100ml당 405원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jHAFOxYY8q" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,4.8 16.7,4.4 23.5,6.4 30.3,6.0 37.2,7.8 44.0,8.7 50.8,10.4 57.7,11.6 64.5,13.9 71.3,15.7 78.2,17.6 85.0,22.0" /><circle cx="85.0" cy="22.0" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jHAFOxYY8q" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p13">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_13.jpg" alt="코멧 코팅 논슬립 옷걸이, 그레이, 30개" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_13.jpg" alt="코멧 코팅 논슬립 옷걸이, 그레이, 30개" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">코멧 코팅 논슬립 옷걸이, 그레이, 30개</h2>
+            <div class="price-row">
+              <span class="discount-pct">71%</span>
+              <span class="current-price">6,090원</span>
+              <span class="orig-price">21,000원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">코멧 코팅 논슬립 옷걸이, 그레이, 30개</h2>
-              <div class="price-row">
-                <span class="discount-pct">71%</span>
-                <span class="current-price">6,090원</span>
-                <span class="orig-price">21,000원</span>
-              </div>
-              <div class="unit-price">1개당 203원</div>
+            <div class="deal-meta">
+              <span class="unit-price">1개당 203원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jKUG9fIPWC" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,5.1 16.7,4.7 23.5,6.8 30.3,6.2 37.2,8.4 44.0,7.5 50.8,9.8 57.7,9.0 64.5,11.2 71.3,12.5 78.2,14.1 85.0,17.4" /><circle cx="85.0" cy="17.4" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jKUG9fIPWC" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p14">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_14.jpg" alt="다이슨 디지털 슬림 청소기, 니켈 + 니켈, 630942-01" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_14.jpg" alt="다이슨 디지털 슬림 청소기, 니켈 + 니켈, 630942-01" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">다이슨 디지털 슬림 청소기, 니켈 + 니켈, 630942-01</h2>
+            <div class="price-row">
+              <span class="discount-pct">53%</span>
+              <span class="current-price">275,820원</span>
+              <span class="orig-price">599,000원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">다이슨 디지털 슬림 청소기, 니켈 + 니켈, 630942-01</h2>
-              <div class="price-row">
-                <span class="discount-pct">53%</span>
-                <span class="current-price">275,820원</span>
-                <span class="orig-price">599,000원</span>
-              </div>
-              <div class="unit-price">정가 대비 323,180원↓</div>
+            <div class="deal-meta">
+              <span class="unit-price">정가 대비 323,180원↓</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jOzxQgrUI0" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,4.9 16.7,5.6 23.5,6.2 30.3,7.1 37.2,8.5 44.0,9.4 50.8,10.7 57.7,11.9 64.5,13.0 71.3,15.2 78.2,17.5 85.0,22.0" /><circle cx="85.0" cy="22.0" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jOzxQgrUI0" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p15">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_15.png" alt="헤인느 먼지없는 프리미엄 호텔 수건, 10개, 말차그린" loading="lazy" />
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_15.png" alt="헤인느 먼지없는 프리미엄 호텔 수건, 10개, 말차그린" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">헤인느 먼지없는 프리미엄 호텔 수건, 10개, 말차그린</h2>
+            <div class="price-row">
+              <span class="discount-pct">88%</span>
+              <span class="current-price">24,800원</span>
+              <span class="orig-price">220,000원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">헤인느 먼지없는 프리미엄 호텔 수건, 10개, 말차그린</h2>
-              <div class="price-row">
-                <span class="discount-pct">88%</span>
-                <span class="current-price">24,800원</span>
-                <span class="orig-price">220,000원</span>
-              </div>
-              <div class="unit-price">1장당 2,480원</div>
+            <div class="deal-meta">
+              <span class="unit-price">1장당 2,480원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jAXxWosaRg" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,4.9 16.7,6.0 23.5,7.2 30.3,8.7 37.2,10.3 44.0,11.5 50.8,13.4 57.7,15.2 64.5,17.0 71.3,18.8 78.2,20.6 85.0,22.0" /><circle cx="85.0" cy="22.0" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jAXxWosaRg" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p16">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_16.jpg" alt="NICESUN 대용량 스마트 가습기 UV 살균 8L, 화이트, H10" loading="lazy" />
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_16.jpg" alt="NICESUN 대용량 스마트 가습기 UV 살균 8L, 화이트, H10" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">NICESUN 대용량 스마트 가습기 UV 살균 8L, 화이트, H10</h2>
+            <div class="price-row">
+              <span class="discount-pct">78%</span>
+              <span class="current-price">56,900원</span>
+              <span class="orig-price">269,900원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">NICESUN 대용량 스마트 가습기 UV 살균 8L, 화이트, H10</h2>
-              <div class="price-row">
-                <span class="discount-pct">78%</span>
-                <span class="current-price">56,900원</span>
-                <span class="orig-price">269,900원</span>
-              </div>
-              <div class="unit-price">1대당 56,900원</div>
+            <div class="deal-meta">
+              <span class="unit-price">1대당 56,900원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jCBGT7BlYa" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,5.8 16.7,7.5 23.5,10.0 30.3,10.8 37.2,12.5 44.0,14.2 50.8,15.9 57.7,16.8 64.5,18.4 71.3,19.3 78.2,20.5 85.0,22.0" /><circle cx="85.0" cy="22.0" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jCBGT7BlYa" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p17">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_17.jpg" alt="세타필 모이스춰라이징 크림, 550g, 1개" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_17.jpg" alt="세타필 모이스춰라이징 크림, 550g, 1개" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">세타필 모이스춰라이징 크림, 550g, 1개</h2>
+            <div class="price-row">
+              <span class="discount-pct">56%</span>
+              <span class="current-price">13,450원</span>
+              <span class="orig-price">30,600원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">세타필 모이스춰라이징 크림, 550g, 1개</h2>
-              <div class="price-row">
-                <span class="discount-pct">56%</span>
-                <span class="current-price">13,450원</span>
-                <span class="orig-price">30,600원</span>
-              </div>
-              <div class="unit-price">100g당 2,445원</div>
+            <div class="deal-meta">
+              <span class="unit-price">100g당 2,445원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jEgTSe2OHs" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,4.9 16.7,6.3 23.5,7.6 30.3,8.7 37.2,10.6 44.0,11.9 50.8,13.3 57.7,14.6 64.5,16.3 71.3,18.2 78.2,20.1 85.0,22.0" /><circle cx="85.0" cy="22.0" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jEgTSe2OHs" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p18">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_18.jpg" alt="파워에이드 제로, 600ml, 20개" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_18.jpg" alt="파워에이드 제로, 600ml, 20개" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">파워에이드 제로, 600ml, 20개</h2>
+            <div class="price-row">
+              <span class="discount-pct">49%</span>
+              <span class="current-price">14,890원</span>
+              <span class="orig-price">29,400원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">파워에이드 제로, 600ml, 20개</h2>
-              <div class="price-row">
-                <span class="discount-pct">49%</span>
-                <span class="current-price">14,890원</span>
-                <span class="orig-price">29,400원</span>
-              </div>
-              <div class="unit-price">개당 745원</div>
+            <div class="deal-meta">
+              <span class="unit-price">개당 745원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jPS44p62Hk" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,4.9 16.7,6.0 23.5,6.8 30.3,7.9 37.2,8.8 44.0,9.5 50.8,10.5 57.7,11.2 64.5,12.1 71.3,12.6 78.2,12.9 85.0,13.1" /><circle cx="85.0" cy="13.1" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jPS44p62Hk" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p19">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_19.jpg" alt="YEAAYE 사이드 테이블 멀티 레이어 이동식 트롤리 3단, 화이트" loading="lazy" />
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_19.jpg" alt="YEAAYE 사이드 테이블 멀티 레이어 이동식 트롤리 3단, 화이트" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">YEAAYE 사이드 테이블 멀티 레이어 이동식 트롤리 3단, 화이트</h2>
+            <div class="price-row">
+              <span class="discount-pct">77%</span>
+              <span class="current-price">8,900원</span>
+              <span class="orig-price">39,900원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">YEAAYE 사이드 테이블 멀티 레이어 이동식 트롤리 3단, 화이트</h2>
-              <div class="price-row">
-                <span class="discount-pct">77%</span>
-                <span class="current-price">8,900원</span>
-                <span class="orig-price">39,900원</span>
-              </div>
-              <div class="unit-price">1개당 8,900원</div>
+            <div class="deal-meta">
+              <span class="unit-price">1개당 8,900원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jEgWNdN1X2" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,5.0 16.7,6.0 23.5,7.6 30.3,9.2 37.2,10.8 44.0,12.4 50.8,14.6 57.7,15.6 64.5,17.2 71.3,18.8 78.2,20.4 85.0,22.0" /><circle cx="85.0" cy="22.0" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jEgWNdN1X2" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p20">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_20.jpg" alt="클룹 애사비소다 오리지널, 500ml, 24개" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_20.jpg" alt="클룹 애사비소다 오리지널, 500ml, 24개" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">클룹 애사비소다 오리지널, 500ml, 24개</h2>
+            <div class="price-row">
+              <span class="discount-pct">71%</span>
+              <span class="current-price">20,610원</span>
+              <span class="orig-price">72,000원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">클룹 애사비소다 오리지널, 500ml, 24개</h2>
-              <div class="price-row">
-                <span class="discount-pct">71%</span>
-                <span class="current-price">20,610원</span>
-                <span class="orig-price">72,000원</span>
-              </div>
-              <div class="unit-price">1병당 859원</div>
+            <div class="deal-meta">
+              <span class="unit-price">1병당 859원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jHAJzR7gbY" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,4.6 16.7,5.5 23.5,7.0 30.3,7.3 37.2,8.2 44.0,8.9 50.8,10.0 57.7,10.1 64.5,11.1 71.3,11.0 78.2,11.5 85.0,11.7" /><circle cx="85.0" cy="11.7" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jHAJzR7gbY" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p21">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_21.jpg" alt="블라우풍트 에어이지 프로 에어홀 BLDC 드라이기 BLP-HD7300K, 블랙" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_21.jpg" alt="블라우풍트 에어이지 프로 에어홀 BLDC 드라이기 BLP-HD7300K, 블랙" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">블라우풍트 에어이지 프로 에어홀 BLDC 드라이기 BLP-HD7300K, 블랙</h2>
+            <div class="price-row">
+              <span class="discount-pct">64%</span>
+              <span class="current-price">49,900원</span>
+              <span class="orig-price">139,800원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">블라우풍트 에어이지 프로 에어홀 BLDC 드라이기 BLP-HD7300K, 블랙</h2>
-              <div class="price-row">
-                <span class="discount-pct">64%</span>
-                <span class="current-price">49,900원</span>
-                <span class="orig-price">139,800원</span>
-              </div>
-              <div class="unit-price">1500W 초고속 BLDC</div>
+            <div class="deal-meta">
+              <span class="unit-price">1500W 초고속 BLDC</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jPThFL79H2" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,5.1 16.7,6.2 23.5,7.3 30.3,8.4 37.2,9.5 44.0,10.6 50.8,11.7 57.7,12.8 64.5,13.9 71.3,15.0 78.2,16.1 85.0,17.2" /><circle cx="85.0" cy="17.2" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jPThFL79H2" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p22">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_22.jpg" alt="코카콜라 오리지널, 900ml, 6개" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_22.jpg" alt="코카콜라 오리지널, 900ml, 6개" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">코카콜라 오리지널, 900ml, 6개</h2>
+            <div class="price-row">
+              <span class="discount-pct">62%</span>
+              <span class="current-price">7,560원</span>
+              <span class="orig-price">20,250원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">코카콜라 오리지널, 900ml, 6개</h2>
-              <div class="price-row">
-                <span class="discount-pct">62%</span>
-                <span class="current-price">7,560원</span>
-                <span class="orig-price">20,250원</span>
-              </div>
-              <div class="unit-price">1병당 1,260원</div>
+            <div class="deal-meta">
+              <span class="unit-price">1병당 1,260원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jJfAmTMet2" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,5.1 16.7,6.0 23.5,7.4 30.3,8.5 37.2,9.8 44.0,10.7 50.8,11.9 57.7,13.0 64.5,14.5 71.3,15.3 78.2,16.1 85.0,16.5" /><circle cx="85.0" cy="16.5" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jJfAmTMet2" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p23">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_23.jpg" alt="한일라이프 자석양문형 방수코팅 방풍비닐 엠보싱 방한 방풍막 크림베이지, 1개" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_23.jpg" alt="한일라이프 자석양문형 방수코팅 방풍비닐 엠보싱 방한 방풍막 크림베이지, 1개" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">한일라이프 자석양문형 방수코팅 방풍비닐 엠보싱 방한 방풍막 크림베이지, 1개</h2>
+            <div class="price-row">
+              <span class="discount-pct">56%</span>
+              <span class="current-price">15,640원</span>
+              <span class="orig-price">35,900원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">한일라이프 자석양문형 방수코팅 방풍비닐 엠보싱 방한 방풍막 크림베이지, 1개</h2>
-              <div class="price-row">
-                <span class="discount-pct">56%</span>
-                <span class="current-price">15,640원</span>
-                <span class="orig-price">35,900원</span>
-              </div>
-              <div class="unit-price">1개 15,640원</div>
+            <div class="deal-meta">
+              <span class="unit-price">1개 15,640원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jOzzzPCWd2" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,4.9 16.7,5.8 23.5,6.8 30.3,7.9 37.2,8.8 44.0,9.8 50.8,10.7 57.7,11.6 64.5,12.5 71.3,13.1 78.2,13.6 85.0,14.2" /><circle cx="85.0" cy="14.2" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jOzzzPCWd2" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p24">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_24.jpg" alt="산 퍼포먼스 크레아틴, 300g, 2개" loading="lazy" />
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_24.jpg" alt="산 퍼포먼스 크레아틴, 300g, 2개" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">산 퍼포먼스 크레아틴, 300g, 2개</h2>
+            <div class="price-row">
+              <span class="discount-pct">73%</span>
+              <span class="current-price">21,920원</span>
+              <span class="orig-price">81,360원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">산 퍼포먼스 크레아틴, 300g, 2개</h2>
-              <div class="price-row">
-                <span class="discount-pct">73%</span>
-                <span class="current-price">21,920원</span>
-                <span class="orig-price">81,360원</span>
-              </div>
-              <div class="unit-price">100g당 3,653원</div>
+            <div class="deal-meta">
+              <span class="unit-price">100g당 3,653원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jFWfJB4n92" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,5.7 16.7,7.2 23.5,8.9 30.3,10.5 37.2,12.1 44.0,13.6 50.8,14.8 57.7,15.9 64.5,16.8 71.3,17.2 78.2,17.5 85.0,17.8" /><circle cx="85.0" cy="17.8" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jFWfJB4n92" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p25">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_25.jpg" alt="코멧 홈 누빔 매트리스 패드, 네이비" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_25.jpg" alt="코멧 홈 누빔 매트리스 패드, 네이비" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">코멧 홈 누빔 매트리스 패드, 네이비</h2>
+            <div class="price-row">
+              <span class="discount-pct">62%</span>
+              <span class="current-price">7,890원</span>
+              <span class="orig-price">20,900원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">코멧 홈 누빔 매트리스 패드, 네이비</h2>
-              <div class="price-row">
-                <span class="discount-pct">62%</span>
-                <span class="current-price">7,890원</span>
-                <span class="orig-price">20,900원</span>
-              </div>
-              <div class="unit-price">1장당 7,890원</div>
+            <div class="deal-meta">
+              <span class="unit-price">1장당 7,890원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jCBKbmouaa" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,5.4 16.7,6.8 23.5,8.2 30.3,9.5 37.2,10.9 44.0,12.3 50.8,13.7 57.7,15.1 64.5,16.5 71.3,18.4 78.2,20.2 85.0,22.0" /><circle cx="85.0" cy="22.0" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jCBKbmouaa" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p26">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_26.jpg" alt="달바 화이트 트러플 프라임 인텐시브 세럼 100ml x 2p + 50ml 세트, 1개" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_26.jpg" alt="달바 화이트 트러플 프라임 인텐시브 세럼 100ml x 2p + 50ml 세트, 1개" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">달바 화이트 트러플 프라임 인텐시브 세럼 100ml x 2p + 50ml 세트, 1개</h2>
+            <div class="price-row">
+              <span class="discount-pct">70%</span>
+              <span class="current-price">35,530원</span>
+              <span class="orig-price">121,000원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">달바 화이트 트러플 프라임 인텐시브 세럼 100ml x 2p + 50ml 세트, 1개</h2>
-              <div class="price-row">
-                <span class="discount-pct">70%</span>
-                <span class="current-price">35,530원</span>
-                <span class="orig-price">121,000원</span>
-              </div>
-              <div class="unit-price">100ml당 14,212원</div>
+            <div class="deal-meta">
+              <span class="unit-price">100ml당 14,212원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jJfBIhiTm0" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,5.5 16.7,6.8 23.5,8.0 30.3,9.6 37.2,10.9 44.0,12.1 50.8,13.6 57.7,14.8 64.5,15.8 71.3,16.4 78.2,17.0 85.0,17.3" /><circle cx="85.0" cy="17.3" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jJfBIhiTm0" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
         <article class="deal-card" data-id="p27">
-          <div class="deal-top">
-            <div class="deal-thumb">
-              <img class="deal-thumb-img" src="images/prod_27.jpg" alt="일리 디카페이나토 캡슐커피, 6.7g, 30개입, 1개" loading="lazy" />
-              <span class="rocket-tag">로켓배송</span>
+          <div class="deal-thumb">
+            <img class="deal-thumb-img" src="images/prod_27.jpg" alt="일리 디카페이나토 캡슐커피, 6.7g, 30개입, 1개" loading="lazy" />
+          </div>
+          <div class="deal-info">
+            <h2 class="deal-title">일리 디카페이나토 캡슐커피, 6.7g, 30개입, 1개</h2>
+            <div class="price-row">
+              <span class="discount-pct">50%</span>
+              <span class="current-price">10,000원</span>
+              <span class="orig-price">20,000원</span>
             </div>
-            <div class="deal-info">
-              <div class="badge-row">
-                <span class="badge badge-lowest">역대최저가</span>
-                <span class="badge badge-gold">골드박스</span>
-              </div>
-              <h2 class="deal-title">일리 디카페이나토 캡슐커피, 6.7g, 30개입, 1개</h2>
-              <div class="price-row">
-                <span class="discount-pct">50%</span>
-                <span class="current-price">10,000원</span>
-                <span class="orig-price">20,000원</span>
-              </div>
-              <div class="unit-price">캡슐당 333원</div>
+            <div class="deal-meta">
+              <span class="unit-price">캡슐당 333원</span>
+              <a class="buy-btn" href="https://link.coupang.com/a/jPTdXEewKr" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
             </div>
           </div>
-          <div class="deal-bottom">
-            <div class="spark-wrap">
-              <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><polyline fill="none" stroke="#00B493" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="3.0,4.0 9.8,4.9 16.7,5.8 23.5,6.8 30.3,7.7 37.2,8.6 44.0,9.5 50.8,10.5 57.7,11.4 64.5,12.3 71.3,13.0 78.2,13.5 85.0,13.8" /><circle cx="85.0" cy="13.8" r="3" fill="#00B493" /></svg>
-              <span class="spark-label">지금이 최저가</span>
-            </div>
-            <div class="card-actions">
-              <button class="fav-btn" aria-label="관심상품">♡</button>
-              <a class="buy-btn" href="https://link.coupang.com/a/jPTdXEewKr" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-            </div>
-          </div>
+          <button class="fav-btn" aria-label="관심상품">♡</button>
         </article>
       </section>
     </main>
@@ -2389,16 +1897,16 @@
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button class="nav-btn active" data-tab="hotdeal">
-        <span class="nav-icon">🔥</span>
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><circle cx="7" cy="7" r="1.2" fill="currentColor" stroke="none"></circle></svg></span>
         <span>핫딜</span>
       </button>
 
       <button class="nav-btn" data-tab="fav">
-        <span class="nav-icon">❤️</span>
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></span>
         <span>관심상품</span>
       </button>
       <button class="nav-btn" data-tab="settings">
-        <span class="nav-icon">🔔</span>
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg></span>
         <span>알림</span>
       </button>
     </div>
@@ -2929,26 +2437,9 @@
     }
 
     function calcDisc(d) {
+      if (d.status === "ended") return 0;
       if (!d.origPrice || d.origPrice <= d.price) return 0;
       return Math.round(((d.origPrice - d.price) / d.origPrice) * 100);
-    }
-
-    function sparkSvg(history, isLowest) {
-      const w = 88, h = 26, pad = 3;
-      const min = 0;
-      const max = Math.max(...history) * 1.05 || 1;
-      const span = max - min || 1;
-      const pts = history.map((v, i) => {
-        const x = pad + (i / (history.length - 1)) * (w - pad * 2);
-        const y = h - pad - ((v - min) / span) * (h - pad * 2);
-        return `${x.toFixed(1)},${y.toFixed(1)}`;
-      });
-      const last = pts[pts.length - 1].split(",");
-      const color = isLowest ? "#00B493" : "#3182F6";
-      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">
-        <polyline fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(" ")}" />
-        <circle cx="${last[0]}" cy="${last[1]}" r="3" fill="${color}" />
-      </svg>`;
     }
 
     function niceChartMax(rawMax) {
@@ -3019,10 +2510,10 @@
         <polygon fill="url(#areaGrad)" points="${areaPts}" />
         <polyline fill="none" stroke="#3182F6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="${linePts}" />
         ${pts.map((p, idx) => idx === pts.length - 1
-          ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#00B493" stroke="#fff" stroke-width="2" />`
+          ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#3182F6" stroke="#fff" stroke-width="2" />`
           : `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.6" fill="#3182F6" opacity="0.65" />`
         ).join("")}
-        <text x="${(last.x - 4).toFixed(1)}" y="${badgeY.toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" fill="#00B493" style="font-variant-numeric:tabular-nums;">${badgeText}</text>
+        <text x="${(last.x - 4).toFixed(1)}" y="${badgeY.toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" fill="#3182F6" style="font-variant-numeric:tabular-nums;">${badgeText}</text>
       </svg>`;
     }
 
@@ -3031,6 +2522,7 @@
       const id = el.dataset.id;
       const d = deals.find(item => item.id === id);
       if (d) {
+        el.classList.toggle("is-ended", d.status === "ended");
         const favBtn = el.querySelector(".fav-btn");
         const buyBtn = el.querySelector(".buy-btn");
         if (favBtn) favBtn.addEventListener("click", (e) => toggleFav(d.id, e));
@@ -3042,16 +2534,14 @@
 
     function createCard(d) {
       const fav = isFav(d.id);
+      const ended = d.status === "ended";
       const staticEl = STATIC_CARD_MAP.get(d.id);
       if (staticEl) {
+        staticEl.classList.toggle("is-ended", ended);
         const favBtn = staticEl.querySelector(".fav-btn");
         if (favBtn) {
           favBtn.classList.toggle("active", fav);
           favBtn.textContent = fav ? "♥" : "♡";
-        }
-        const sparkWrap = staticEl.querySelector(".spark-wrap");
-        if (sparkWrap) {
-          sparkWrap.innerHTML = `${sparkSvg(d.history, d.isLowest)}<span class="spark-label">${d.isLowest ? '지금이 최저가' : '평균가 이하'}</span>`;
         }
         return staticEl;
       }
@@ -3060,38 +2550,25 @@
       const hrefUrl = escapeHtml(safeUrl(d.url));
       const targetHit = d.isCustom && d.targetPrice > 0 && d.price <= d.targetPrice;
       const el = document.createElement("article");
-      el.className = "deal-card";
+      el.className = "deal-card" + (ended ? " is-ended" : "");
       el.innerHTML = `
-        <div class="deal-top">
-          <div class="deal-thumb">
-            ${d.image ? `<img class="deal-thumb-img" src="${escapeHtml(d.image)}" alt="${safeTitle}" loading="lazy" onerror="this.remove()" />` : `<span>${d.emoji || '🔎'}</span>`}
-            ${d.rocket ? '<span class="rocket-tag">로켓배송</span>' : ''}
+        <div class="deal-thumb">
+          ${d.image ? `<img class="deal-thumb-img" src="${escapeHtml(d.image)}" alt="${safeTitle}" loading="lazy" onerror="this.remove()" />` : `<span>${d.emoji || '🔎'}</span>`}
+        </div>
+        <div class="deal-info">
+          ${targetHit && !ended ? '<span class="badge-hit">목표가 달성</span>' : ''}
+          <h2 class="deal-title">${safeTitle}</h2>
+          <div class="price-row">
+            ${disc > 0 ? `<span class="discount-pct">${disc}%</span>` : ''}
+            <span class="current-price">${fmtWon(d.price)}</span>
+            ${d.origPrice > d.price ? `<span class="orig-price">${fmtWon(d.origPrice)}</span>` : ''}
           </div>
-          <div class="deal-info">
-            <div class="badge-row">
-              ${d.isCustom ? '<span class="badge badge-custom">직접 추가</span>' : ''}
-              ${targetHit ? '<span class="badge badge-target-hit">목표가 달성</span>' : (d.isLowest ? '<span class="badge badge-lowest">역대최저가</span>' : '<span class="badge badge-timing">가격 추적</span>')}
-              ${d.isGoldbox ? '<span class="badge badge-gold">골드박스</span>' : ''}
-            </div>
-            <h2 class="deal-title">${safeTitle}</h2>
-            <div class="price-row">
-              ${disc > 0 ? `<span class="discount-pct">${disc}%</span>` : ''}
-              <span class="current-price">${fmtWon(d.price)}</span>
-              ${d.origPrice > d.price ? `<span class="orig-price">${fmtWon(d.origPrice)}</span>` : ''}
-            </div>
-            <div class="unit-price">${escapeHtml(d.unitText || d.category)}</div>
+          <div class="deal-meta">
+            <span class="unit-price">${escapeHtml(d.unitText || d.category)}</span>
+            <a class="buy-btn" href="${hrefUrl}" target="_blank" rel="noopener noreferrer">쿠팡 보기 →</a>
           </div>
         </div>
-        <div class="deal-bottom">
-          <div class="spark-wrap">
-            ${sparkSvg(d.history, d.isLowest)}
-            <span class="spark-label">${d.isCustom ? `기록 ${d.history.length}회` : (d.isLowest ? '지금이 최저가' : '평균가 이하')}</span>
-          </div>
-          <div class="card-actions">
-            <button class="fav-btn ${fav ? 'active' : ''}" aria-label="관심상품">${fav ? '♥' : '♡'}</button>
-            <a class="buy-btn" href="${hrefUrl}" target="_blank" rel="noopener noreferrer">최저가 보기</a>
-          </div>
-        </div>
+        <button class="fav-btn ${fav ? 'active' : ''}" aria-label="관심상품">${fav ? '♥' : '♡'}</button>
       `;
       el.querySelector(".fav-btn").addEventListener("click", (e) => toggleFav(d.id, e));
       el.querySelector(".buy-btn").addEventListener("click", (e) => e.stopPropagation());
@@ -3101,9 +2578,10 @@
 
     function sortDeals(list) {
       const copy = [...list];
-      if (activeSort === "discount") copy.sort((a, b) => calcDisc(b) - calcDisc(a));
-      else if (activeSort === "priceAsc") copy.sort((a, b) => a.price - b.price);
-      else copy.sort((a, b) => (b.popular || 0) - (a.popular || 0));
+      const endedLast = (a, b) => (a.status === "ended" ? 1 : 0) - (b.status === "ended" ? 1 : 0);
+      if (activeSort === "discount") copy.sort((a, b) => endedLast(a, b) || calcDisc(b) - calcDisc(a));
+      else if (activeSort === "priceAsc") copy.sort((a, b) => endedLast(a, b) || a.price - b.price);
+      else copy.sort((a, b) => endedLast(a, b) || (b.popular || 0) - (a.popular || 0));
       return copy;
     }
 
@@ -3132,7 +2610,8 @@
         return matchCat && matchQ;
       });
       list = sortDeals(list);
-      document.getElementById("lowestCount").textContent = deals.filter(d => d.isLowest).length + "건";
+      document.getElementById("lowestCount").textContent = deals.filter(d => d.isLowest && d.status !== "ended").length + "건";
+      document.getElementById("todayCount").textContent = `오늘의 특가 ${deals.length}건`;
       document.getElementById("dealCountText").textContent = q ? `'${q}' 검색 결과 ${list.length}개` : `총 ${list.length}개 특가`;
       const grid = document.getElementById("dealGrid");
       grid.innerHTML = "";
@@ -3168,23 +2647,26 @@
       const minP = Math.min(...d.history);
       const avgP = Math.round(d.history.reduce((a, b) => a + b, 0) / d.history.length);
       const disc = calcDisc(d);
+      const ended = d.status === "ended";
+      const safeTitle = escapeHtml(d.title);
       document.getElementById("detailContent").innerHTML = `
-        ${d.image ? `<div class="sheet-hero"><img src="${d.image}" alt="${d.title}" /></div>` : ''}
-        <div class="badge-row" style="margin-bottom:8px;">
-          ${d.isLowest ? '<span class="badge badge-lowest">역대최저가</span>' : '<span class="badge badge-timing">구매타이밍</span>'}
-          ${d.rocket ? '<span class="badge badge-timing">로켓배송</span>' : ''}
+        ${d.image ? `<div class="sheet-hero"><img src="${escapeHtml(d.image)}" alt="${safeTitle}" /></div>` : ''}
+        <div class="detail-tags">
+          ${ended ? '<span class="badge badge-ended">특가 종료</span>' : (d.isLowest ? '<span class="badge badge-lowest">역대최저가</span>' : '<span class="badge badge-timing">가격 추적</span>')}
+          ${d.rocket ? '<span class="badge badge-gray">로켓배송</span>' : ''}
+          ${d.isCustom ? '<span class="badge badge-gray">직접 추가</span>' : ''}
         </div>
-        <h2 style="margin:0 0 8px; font-size:18px; font-weight:800;">${d.image ? '' : d.emoji + ' '}${d.title}</h2>
-        <div class="price-row" style="margin-bottom:4px;">
-          ${disc > 0 ? `<span class="discount-pct" style="font-size:22px;">${disc}%</span>` : ''}
-          <span class="current-price" style="font-size:22px;">${fmtWon(d.price)}</span>
+        <h2 class="detail-title">${d.image ? '' : escapeHtml(d.emoji || '') + ' '}${safeTitle}</h2>
+        <div class="price-row detail-price">
+          ${disc > 0 ? `<span class="discount-pct">${disc}%</span>` : ''}
+          <span class="current-price">${fmtWon(d.price)}</span>
           ${d.origPrice > d.price ? `<span class="orig-price">${fmtWon(d.origPrice)}</span>` : ''}
         </div>
-        <div style="font-size:12.5px; color:var(--mint); font-weight:700;">
-          ${d.isLowest ? (disc >= 60 ? '정가 대비 60% 이상 빠진 오늘의 특가예요' : `정가보다 ${disc}% 저렴한 오늘의 특가예요`) : `평균가(${fmtWon(avgP)})보다 저렴해요`}
+        <div class="detail-note">
+          ${ended ? '이 특가는 종료되었어요. 쿠팡에서 현재 가격을 확인해 주세요.' : (d.isLowest ? (disc >= 60 ? '정가 대비 60% 이상 빠진 오늘의 특가예요' : `정가보다 ${disc}% 저렴한 오늘의 특가예요`) : `평균가(${fmtWon(avgP)})보다 저렴해요`)}
         </div>
         <div class="chart-box">
-          <div style="font-size:12px; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">최근 1년 가격 변동 그래프 (3개월 단위)</div>
+          <div class="chart-title">최근 1년 가격 변동 그래프 (3개월 단위)</div>
           ${largeChartSvg(d.history)}
           <div class="chart-stats">
             <div class="stat-pill">
@@ -3197,16 +2679,16 @@
             </div>
             <div class="stat-pill">
               <div class="stat-pill-label">역대최저가</div>
-              <div class="stat-pill-val" style="color:var(--mint);">${fmtWon(minP)}</div>
+              <div class="stat-pill-val low">${fmtWon(minP)}</div>
             </div>
           </div>
         </div>
-        <div style="font-size:11px; color:var(--text-tertiary); text-align:center; line-height:1.5;">
+        <div class="detail-foot">
           ${d.isCustom ? '직접 추가한 상품은 내 브라우저에 저장돼요. (실시간 자동 추적은 추후 연동 예정)' : '쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.<br/>가격은 12.28 19:05 수집 기준이며 변동될 수 있어요. 가격 추이는 참고용 가격 변동 그래프입니다.'}
         </div>
         ${d.isCustom ? `
           <div class="custom-track-box">
-            <div style="font-size:12.5px; font-weight:700; color:var(--text-primary);">📉 현재 가격 기록하기 ${d.targetPrice > 0 ? `(목표가 ${fmtWon(d.targetPrice)})` : ''}</div>
+            <div style="font-size:12.5px; font-weight:700; color:var(--text-primary);">현재 가격 기록하기 ${d.targetPrice > 0 ? `(목표가 ${fmtWon(d.targetPrice)})` : ''}</div>
             <div class="custom-track-row">
               <input type="number" class="custom-input" id="trackPriceInput" placeholder="새로 확인한 가격(원)" value="${d.price}" min="100" />
               <button type="button" class="custom-track-btn" id="trackPriceSaveBtn">기록</button>
@@ -3340,7 +2822,7 @@
           if (tgt < cur) {
             const pct = Math.round(((cur - tgt) / cur) * 100);
             diffHint.style.display = "block";
-            diffHint.style.color = "#009B7F";
+            diffHint.style.color = "#3182F6";
             diffHint.textContent = `📉 현재가 대비 ${pct}% (${fmtWon(cur - tgt)}) 저렴할 때 알림 목표`;
           } else {
             diffHint.style.display = "block";
@@ -3574,7 +3056,7 @@
     <div class="modal-sheet">
       <div class="sheet-handle"></div>
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
-        <h2 style="margin:0; font-size:17px; font-weight:800;">🔎 원하는 상품 추가</h2>
+        <h2 style="margin:0; font-size:17px; font-weight:800;">원하는 상품 추가</h2>
         <button type="button" id="closeAddCustomBtn" style="border:none; background:transparent; color:var(--text-tertiary); font-size:18px; cursor:pointer; padding:4px;">✕</button>
       </div>
       <form id="addCustomForm">
@@ -3582,15 +3064,15 @@
           <label class="custom-label" for="customUrlInput">1. 쿠팡 상품 링크 *</label>
           <input type="text" id="customUrlInput" class="custom-input" placeholder="쿠팡에서 복사한 링크를 그대로 붙여넣으세요" required />
         </div>
-        <div id="customDetectedBox" style="display:none; margin-bottom:12px; padding:12px; border-radius:14px; background:var(--bg); border:1px solid var(--border);">
-          <div style="font-size:12px; font-weight:800; color:var(--text-primary); margin-bottom:8px;">📦 확인된 상품 정보 · 현재가</div>
+        <div id="customDetectedBox" style="display:none; margin-bottom:12px; padding:12px; border-radius:12px; background:var(--surface-alt);">
+          <div style="font-size:12px; font-weight:800; color:var(--text-primary); margin-bottom:8px;">확인된 상품 정보 · 현재가</div>
           <div class="custom-form-group" style="margin-bottom:8px;">
             <label class="custom-label" for="customDetectedTitle" style="font-size:11.5px;">제품명</label>
-            <input type="text" id="customDetectedTitle" class="custom-input" style="background:var(--surface); padding:9px 11px; font-size:13px;" />
+            <input type="text" id="customDetectedTitle" class="custom-input" style="background:#FFFFFF; padding:9px 11px; font-size:13px;" />
           </div>
           <div class="custom-form-group" style="margin-bottom:6px;">
             <label class="custom-label" for="customDetectedPrice" style="font-size:11.5px;">현재 가격 (원)</label>
-            <input type="number" id="customDetectedPrice" class="custom-input" placeholder="현재가 확인 시 입력" min="100" style="background:var(--surface); padding:9px 11px; font-size:13px;" />
+            <input type="number" id="customDetectedPrice" class="custom-input" placeholder="현재가 확인 시 입력" min="100" style="background:#FFFFFF; padding:9px 11px; font-size:13px;" />
           </div>
           <div id="customDetectedNote" style="font-size:11px; color:var(--text-secondary); line-height:1.45;"></div>
         </div>
@@ -3601,8 +3083,8 @@
         </div>
         <div id="customFormErr" style="display:none; color:#F04452; font-size:12px; font-weight:600; margin-bottom:8px;"></div>
         <button type="submit" class="custom-submit-btn">관심상품에 추가하기</button>
-        <div style="margin-top:14px; padding:12px 14px; border-radius:14px; background:var(--bg); border:1px solid var(--border); font-size:12px; color:var(--text-secondary); line-height:1.6;">
-          <div style="font-weight:800; color:var(--text-primary); margin-bottom:4px;">📋 쿠팡 링크 복사 방법</div>
+        <div style="margin-top:14px; padding:12px 14px; border-radius:12px; background:var(--surface-alt); font-size:12px; color:var(--text-secondary); line-height:1.6;">
+          <div style="font-weight:800; color:var(--text-primary); margin-bottom:4px;">쿠팡 링크 복사 방법</div>
           1. 쿠팡 앱에서 원하는 상품 화면으로 이동해요.<br/>
           2. 오른쪽 위 <b>공유 아이콘(↑ 또는 ↗)</b>을 눌러 주세요.<br/>
           3. <b>‘링크 복사’</b>를 누른 뒤, 위 칸에 그대로 붙여넣으면 돼요.<br/>

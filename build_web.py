@@ -19,7 +19,7 @@ OUT_DIR = Path(__file__).resolve().parent
 OUT = OUT_DIR / "index.html"
 
 META_BLOCK = '''  <meta name="description" content="역대가픽 · 실시간 최저가 — 쿠팡 골드박스·역대최저가 특가를 한눈에 모아 보여주는 사이트입니다." />
-  <meta name="theme-color" content="#F2F4F6" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="역대가픽 · 실시간 최저가" />
   <meta property="og:description" content="오늘 가장 인기 있는 특가부터 — 쿠팡 골드박스·역대최저가 특가 모음" />
@@ -43,6 +43,8 @@ WEB_CSS = '''    /* ===== 웹 배포용 보완 (build_web.py가 추가) ===== */
       .deal-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
+      .top-header,
+      .today-line,
       .hotdeal-search-wrap,
       .cat-menu-wrap,
       .top3-section,
@@ -69,13 +71,13 @@ WEB_CSS = '''    /* ===== 웹 배포용 보완 (build_web.py가 추가) ===== */
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 10px 16px;
+      padding: 8px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(49, 130, 246, 0.35);
-      background: rgba(49, 130, 246, 0.12);
+      border: none;
+      background: var(--blue-soft);
       color: #3182F6;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -91,11 +93,10 @@ WEB_CSS = '''    /* ===== 웹 배포용 보완 (build_web.py가 추가) ===== */
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 16px;
-      border-radius: 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
     }
     .install-banner-left {
       display: flex;
@@ -104,21 +105,21 @@ WEB_CSS = '''    /* ===== 웹 배포용 보완 (build_web.py가 추가) ===== */
       min-width: 0;
     }
     .install-banner-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       flex-shrink: 0;
       object-fit: cover;
     }
     .install-banner-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--text-primary);
       line-height: 1.3;
     }
     .install-banner-sub {
       font-size: 11.5px;
-      color: var(--text-secondary);
+      color: var(--text-tertiary);
       margin-top: 2px;
     }
     .install-banner-actions {
@@ -129,13 +130,13 @@ WEB_CSS = '''    /* ===== 웹 배포용 보완 (build_web.py가 추가) ===== */
     }
     .install-cta-btn {
       border: none;
-      border-radius: 12px;
+      border-radius: 10px;
       background: #3182F6;
       color: #FFFFFF;
       font-family: inherit;
-      font-size: 14.5px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 11px 18px;
+      padding: 9px 14px;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -192,8 +193,8 @@ WEB_CSS = '''    /* ===== 웹 배포용 보완 (build_web.py가 추가) ===== */
       align-items: center;
       gap: 12px;
       padding: 12px;
-      border-radius: 14px;
-      background: var(--bg);
+      border-radius: 12px;
+      background: var(--surface-alt);
       font-size: 13.5px;
       font-weight: 600;
       color: var(--text-primary);
@@ -226,7 +227,7 @@ WEB_CSS = '''    /* ===== 웹 배포용 보완 (build_web.py가 추가) ===== */
     }
 '''
 
-HEADER_BTN_HTML = '''      <button type="button" id="headerInstallBtn" class="install-pill-btn">📲 앱 설치</button>
+HEADER_BTN_HTML = '''      <button type="button" id="headerInstallBtn" class="install-pill-btn">앱 설치</button>
     </header>'''
 
 INSTALL_BANNER_HTML = '''      </section>
@@ -413,10 +414,10 @@ def build() -> str:
     s = re.sub(r'<a\b[^>]*href="https://link\.coupang\.com[^"]*"[^>]*>', lambda m: add_target(m.group(0)), s)
 
     # JS 템플릿이 만드는 링크
-    s = s.replace('<a class="buy-btn" href="${d.url}">최저가 보기</a>',
-                  '<a class="buy-btn" href="${d.url}"' + REL + '>최저가 보기</a>')
-    s = s.replace('<a class="buy-btn" href="${hrefUrl}">최저가 보기</a>',
-                  '<a class="buy-btn" href="${hrefUrl}"' + REL + '>최저가 보기</a>')
+    s = s.replace('<a class="buy-btn" href="${d.url}">쿠팡 보기 →</a>',
+                  '<a class="buy-btn" href="${d.url}"' + REL + '>쿠팡 보기 →</a>')
+    s = s.replace('<a class="buy-btn" href="${hrefUrl}">쿠팡 보기 →</a>',
+                  '<a class="buy-btn" href="${hrefUrl}"' + REL + '>쿠팡 보기 →</a>')
     s = s.replace('<a class="full-cta" href="${d.url}">쿠팡에서 최저가로 구매하기</a>',
                   '<a class="full-cta" href="${d.url}"' + REL + '>쿠팡에서 최저가로 구매하기</a>')
     s = s.replace('<a class="full-cta" href="${escapeHtml(safeUrl(d.url))}">${d.isCustom ? \'쿠팡에서 현재가 확인하기\' : \'쿠팡에서 최저가로 구매하기\'}</a>',

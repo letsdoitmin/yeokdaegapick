@@ -6,8 +6,8 @@
   "scope": "/yeokdaegapick/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F2F4F6",
-  "theme_color": "#F2F4F6",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
       "src": "icons/icon-192.png",

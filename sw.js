@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yeokdaegapick-v1';
+const CACHE_NAME = 'yeokdaegapick-v2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
