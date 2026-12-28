@@ -291,7 +291,7 @@
     }
 
     .top3-name {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       line-height: 1.3;
       color: var(--text-primary);
@@ -311,7 +311,7 @@
     }
 
     .top3-disc {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--red);
       font-variant-numeric: tabular-nums;
@@ -319,7 +319,7 @@
     }
 
     .top3-price {
-      font-size: 14.5px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
@@ -327,7 +327,7 @@
     }
 
     .top3-unit {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 500;
       color: var(--text-tertiary);
       white-space: nowrap;
@@ -338,7 +338,7 @@
     @media (min-width: 680px) {
       .top3-list { gap: 12px; }
       .top3-card { padding: 12px 12px 14px; border-radius: 16px; gap: 10px; }
-      .top3-thumb { border-radius: 12px; }
+      .top3-thumb { border-radius: 12px; max-height: 160px; }
       .top3-thumb img { padding: 6px; }
       .top3-name { font-size: 14px; }
       .top3-disc { font-size: 17px; }
@@ -482,7 +482,7 @@
 
     .deal-title {
       margin: 0 0 5px;
-      padding-right: 28px;
+      padding-right: 30px;
       font-size: 14px;
       font-weight: 500;
       line-height: 1.35;
@@ -547,21 +547,22 @@
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
+      height: 44px;
       font-size: 12px;
       font-weight: 700;
       color: var(--blue);
       text-decoration: none;
       white-space: nowrap;
-      padding: 10px 0 10px 10px;
-      margin: -10px 0;
+      padding: 0 0 0 12px;
+      margin: -11px 0;
     }
 
     .fav-btn {
       position: absolute;
-      top: 2px;
-      right: -8px;
-      width: 40px;
-      height: 40px;
+      top: 0;
+      right: -10px;
+      width: 44px;
+      height: 44px;
       border: none;
       background: transparent;
       color: #B0B8C1;
