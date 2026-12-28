@@ -46,7 +46,7 @@ def check(cond: bool, ok_msg: str, fail_msg: str) -> bool:
 def expected_discount(price: int, original: int, status: str) -> int:
     if status == "ended" or not original or original <= price:
         return 0
-    return int(math.floor((original - price) / original * 100 + 0.5))
+    return int(math.floor((original - price) / original * 100))
 
 
 def png_size(path: Path) -> tuple[int, int] | None:

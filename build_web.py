@@ -575,7 +575,7 @@ def discount_pct(price: int, original: int, status: str = "active") -> int:
     """사이트 JS의 calcDisc와 같은 할인율 계산(반올림)."""
     if status == "ended" or not original or original <= price:
         return 0
-    return int(math.floor((original - price) / original * 100 + 0.5))
+    return int(math.floor((original - price) / original * 100))
 
 
 def build_deals_payload(deals: list, updated_at: datetime, updated_text: str) -> dict:
